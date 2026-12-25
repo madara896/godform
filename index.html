@@ -1,0 +1,1166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Godform — 50 god-tier web design directions, with copy-paste prompts</title>
+<meta name="description" content="A gallery of 50 god-tier web design directions. See each style live, read how it is made, and copy the prompt to build your own.">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --paper:#f2efe8;--paper2:#e8e4d8;--card:#fbfaf7;--ink:#11100e;--muted:#6d685e;--line:#d7d2c5;
+    --line2:#bdb6a6;--accent:#ff4d1f;--acid:#d8f651;--blue:#2340e6;--ok:#1d7a46;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+    --disp:"Segoe UI Black","Arial Black",Impact,"Segoe UI",sans-serif;
+    --mono:"Cascadia Mono","Cascadia Code",Consolas,"Courier New",monospace;
+    --nav:62px;
+  }
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;overflow-x:clip;-webkit-font-smoothing:antialiased}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(17,16,14,.06) 1px,transparent 1.3px);background-size:22px 22px}
+  ::selection{background:var(--accent);color:#fff}
+  button,input{font:inherit;color:inherit}
+  button{cursor:pointer;background:none;border:0}
+  svg{display:block}
+  .wrap{width:min(1320px,100% - 48px);margin-inline:auto;position:relative;z-index:1}
+
+  /* ---------- nav ---------- */
+  .nav{position:sticky;top:0;z-index:60;height:var(--nav);background:rgba(242,239,232,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;letter-spacing:-.03em;font-size:19px;white-space:nowrap}
+  .brand-mark{width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--acid);display:grid;place-items:center;font-size:15px;box-shadow:2px 2px 0 var(--accent);flex:0 0 auto}
+  .brand small{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--muted);font-weight:600;border-left:1px solid var(--line2);padding-left:11px;line-height:1.45;text-transform:uppercase}
+  .nav-links{display:flex;gap:24px;font-size:13.5px;font-weight:600}
+  .nav-links a{text-decoration:none;color:var(--muted);transition:color .15s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:var(--paper);border-radius:99px;padding:9px 16px;font-size:12.5px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);box-shadow:2.5px 2.5px 0 var(--accent);transition:.18s;white-space:nowrap}
+  .nav-cta:hover{transform:translate(-1.5px,-1.5px);box-shadow:4px 4px 0 var(--accent)}
+
+  /* ---------- ticker ---------- */
+  .ticker{background:var(--ink);color:var(--paper);overflow:hidden;position:relative;z-index:1}
+  .ticker-track{display:inline-flex;white-space:nowrap;padding:9px 0;animation:tick 46s linear infinite;font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase}
+  .ticker-track span{padding:0 20px;display:inline-flex;align-items:center;gap:20px}
+  .ticker-track i{color:var(--accent);font-style:normal}
+  .ticker-track b{color:var(--acid);font-weight:600}
+  @keyframes tick{to{transform:translateX(-50%)}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:58px 0 46px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-160px;top:-120px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,77,31,.16),transparent 66%);pointer-events:none}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:99px;padding:6px 13px;box-shadow:2px 2px 0 var(--ink)}
+  .kicker i{width:7px;height:7px;background:var(--accent);border-radius:50%;flex:0 0 auto}
+  .hero h1{font-family:var(--disp);font-weight:900;font-size:clamp(44px,5.7vw,84px);line-height:.94;letter-spacing:-.045em;margin-top:22px}
+  .hero h1 em{font-family:var(--serif);font-weight:500;font-style:italic;letter-spacing:-.025em;color:var(--accent)}
+  .hero h1 .star-chip{display:inline-flex;align-items:center;justify-content:center;vertical-align:.12em;width:1.78em;height:1.78em;border-radius:26%;background:var(--ink);color:var(--acid);font-size:.36em;line-height:1;margin:0 0 0 .3em;transform:rotate(-7deg);letter-spacing:0;font-family:var(--sans);font-style:normal;box-shadow:.12em .12em 0 var(--accent)}
+  .hero h1 .nowrap{white-space:nowrap}
+  .hero-sub{font-size:17px;line-height:1.62;color:var(--muted);max-width:53ch;margin-top:24px}
+  .hero-sub b{color:var(--ink);font-weight:650}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:9px;border-radius:99px;padding:13px 22px;font-weight:700;font-size:14.5px;text-decoration:none;border:1.5px solid var(--ink);transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap}
+  .btn svg{width:15px;height:15px}
+  .btn-dark{background:var(--ink);color:var(--paper);box-shadow:3px 3px 0 var(--accent)}
+  .btn-dark:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--accent)}
+  .btn-ghost{background:var(--card)}
+  .btn-ghost:hover{background:var(--acid);transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+  .hero-stats{display:flex;gap:34px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);max-width:560px;flex-wrap:wrap}
+  .stat b{display:block;font-family:var(--disp);font-size:28px;letter-spacing:-.03em;line-height:1}
+  .stat span{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);display:block;margin-top:6px}
+  .hero-stack{position:relative;height:450px}
+  .stack-card{position:absolute;width:68%;aspect-ratio:16/10;border-radius:15px;border:5px solid #fff;box-shadow:0 22px 44px rgba(17,16,14,.24),0 0 0 1px rgba(17,16,14,.08);overflow:hidden;background:#fff;transition:transform .4s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+  .stack-card:nth-child(1){left:0;top:5%;transform:rotate(-5deg);z-index:1}
+  .stack-card:nth-child(2){right:0;top:24%;transform:rotate(4deg);z-index:2}
+  .stack-card:nth-child(3){left:13%;bottom:2%;transform:rotate(-1.5deg);z-index:3}
+  .hero-stack:hover .stack-card:nth-child(1){transform:rotate(-7.5deg) translate(-8px,-6px)}
+  .hero-stack:hover .stack-card:nth-child(2){transform:rotate(6deg) translate(8px,-4px)}
+  .hero-stack:hover .stack-card:nth-child(3){transform:rotate(-.5deg) translateY(-4px)}
+  .stack-note{position:absolute;z-index:6;right:-6px;top:6px;width:84px;height:84px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;line-height:1.5;transform:rotate(10deg);box-shadow:4px 5px 0 var(--ink);border:2px solid var(--ink);animation:bob 5s ease-in-out infinite}
+  @keyframes bob{50%{transform:rotate(4deg) translateY(-7px)}}
+
+  /* ---------- controls ---------- */
+  .controls{position:sticky;top:var(--nav);z-index:50;background:rgba(242,239,232,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .controls-in{display:flex;align-items:center;gap:12px;padding:13px 0;flex-wrap:wrap}
+  .search{position:relative;flex:0 1 290px;min-width:210px}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted);pointer-events:none}
+  .search input{width:100%;height:42px;border-radius:99px;border:1.5px solid var(--line2);background:var(--card);padding:0 42px 0 38px;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
+  .search input::placeholder{color:var(--muted)}
+  .search input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,77,31,.22)}
+  .search kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10px;border:1px solid var(--line2);border-radius:5px;padding:2px 6px;color:var(--muted);background:var(--paper);pointer-events:none}
+  .chips{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1.5px solid var(--line2);background:var(--card);border-radius:99px;padding:8px 13px;font-size:12.5px;font-weight:650;display:inline-flex;gap:6px;align-items:center;transition:background .15s,border-color .15s,color .15s;white-space:nowrap}
+  .chip sup{font-family:var(--mono);font-size:9px;color:var(--muted);font-weight:600;position:relative;top:-1px}
+  .chip:hover{border-color:var(--ink)}
+  .chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .chip.on sup{color:var(--acid)}
+  .random{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 17px;border-radius:99px;background:var(--accent);color:#fff;font-weight:700;font-size:13px;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+  .random:hover{transform:translate(-1.5px,-1.5px);box-shadow:4.5px 4.5px 0 var(--ink)}
+  .random:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+
+  /* ---------- library / cards ---------- */
+  .library{padding:26px 0 96px;scroll-margin-top:118px}
+  .lib-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px;flex-wrap:wrap}
+  .lib-title{font-family:var(--disp);font-size:clamp(26px,3vw,38px);letter-spacing:-.035em;line-height:1;font-weight:900}
+  .lib-title span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--accent);vertical-align:middle;margin-left:10px;font-weight:700}
+  .lib-hint{font-size:13px;color:var(--muted);max-width:46ch}
+  .lib-hint b{color:var(--ink);font-weight:650}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:9px;display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;animation:cardIn .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 22ms)}
+  @keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+  .card:hover{transform:translateY(-4px);border-color:var(--ink);box-shadow:6px 8px 0 rgba(17,16,14,.12)}
+  .card-pv{position:relative;border-radius:13px;overflow:hidden;cursor:pointer;border:1px solid rgba(17,16,14,.1);background:#ddd;display:block;width:100%;padding:0;text-align:left}
+  .card-pv .pv{aspect-ratio:16/10;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+  .card:hover .card-pv .pv{transform:scale(1.04)}
+  .card-pv::after{content:"Open preview ↗";position:absolute;right:10px;bottom:10px;background:rgba(17,16,14,.88);color:#fff;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border-radius:99px;opacity:0;transform:translateY(4px);transition:.22s;pointer-events:none}
+  .card:hover .card-pv::after,.card-pv:focus-visible::after{opacity:1;transform:none}
+  .card-body{padding:14px 10px 8px;display:flex;flex-direction:column;flex:1}
+  .card-meta{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;gap:10px}
+  .card-meta b{color:var(--ink);font-weight:700}
+  .card-tagc{display:inline-flex;align-items:center;gap:6px}
+  .card-tagc i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:0 0 auto}
+  .card h3{font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+  .card-tag{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:6px;flex:1}
+  .card-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}
+  .card-tags span{font-family:var(--mono);font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:3px 7px;color:var(--muted);background:var(--paper)}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2)}
+  .swatches{display:flex;flex:0 0 auto}
+  .swatches i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--card);margin-left:-5px;box-shadow:0 0 0 1px rgba(17,16,14,.14)}
+  .swatches i:first-child{margin-left:0}
+  .card-btns{display:flex;gap:6px}
+  .mini{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;border-radius:99px;padding:7px 11px;border:1.5px solid var(--ink);background:var(--paper);transition:background .16s,transform .16s,color .16s;white-space:nowrap}
+  .mini svg{width:12px;height:12px;flex:0 0 auto}
+  .mini:hover{background:var(--acid);transform:translateY(-1px)}
+  .mini.copy{background:var(--ink);color:var(--paper)}
+  .mini.copy:hover{background:var(--accent);color:#fff;border-color:var(--ink)}
+  .mini.copy.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .empty{grid-column:1/-1;text-align:center;padding:84px 20px;border:1.5px dashed var(--line2);border-radius:22px;background:var(--card)}
+  .empty b{display:block;font-family:var(--disp);font-size:30px;letter-spacing:-.03em;margin-bottom:8px}
+  .empty p{color:var(--muted);font-size:14px;margin-bottom:20px}
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;visibility:hidden;opacity:0;transition:opacity .22s,visibility .22s}
+  .modal.open{visibility:visible;opacity:1}
+  .modal-back{position:absolute;inset:0;background:rgba(17,16,14,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .sheet{position:relative;width:min(1140px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--paper);border-radius:24px;border:1.5px solid var(--ink);box-shadow:10px 10px 0 rgba(17,16,14,.9);transform:translateY(14px) scale(.985);transition:transform .28s cubic-bezier(.2,.8,.2,1);scrollbar-width:thin}
+  .modal.open .sheet{transform:none}
+  .sheet-close{position:absolute;right:14px;top:14px;z-index:5;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:18px;line-height:1;transition:transform .18s,background .18s}
+  .sheet-close:hover{background:var(--accent);transform:rotate(90deg)}
+  .sheet-grid{display:grid;grid-template-columns:minmax(0,46%) minmax(0,54%)}
+  .sheet-left{padding:26px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:16px;min-width:0}
+  .modal-pv{width:100%;aspect-ratio:16/10;border-radius:15px;overflow:hidden;border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);background:#ddd}
+  .modal-pv .pv{position:absolute;inset:0;width:100%;height:100%}
+  .facts{display:grid;gap:13px}
+  .fact span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:700}
+  .fact b{font-size:13.5px;font-weight:650;letter-spacing:-.005em}
+  .pal-row{display:flex;gap:7px;flex-wrap:wrap}
+  .pal{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--card);border-radius:99px;padding:3px 9px 3px 4px;font-family:var(--mono);font-size:10px;letter-spacing:.02em;transition:border-color .15s,background .15s}
+  .pal:hover{border-color:var(--ink);background:#fff}
+  .pal i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(17,16,14,.14);flex:0 0 auto}
+  .sheet-right{padding:32px 32px 30px;display:flex;flex-direction:column;min-width:0}
+  .m-kicker{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;padding-right:44px}
+  .m-kicker i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .sheet-right h2{font-family:var(--disp);font-weight:900;font-size:clamp(30px,3.4vw,46px);line-height:.96;letter-spacing:-.04em;margin-top:12px}
+  .m-tag{font-size:16px;line-height:1.5;color:var(--ink);margin-top:12px;font-weight:550}
+  .m-why{font-size:13.5px;line-height:1.62;color:var(--muted);margin-top:12px;padding:12px 14px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 12px 12px 0}
+  .m-why b{color:var(--ink);font-weight:700}
+  .m-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+  .m-tags span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line2);border-radius:99px;padding:4px 9px;color:var(--muted);background:var(--card)}
+  .prompt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+  .prompt-head span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .copy-big{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);border-radius:99px;padding:10px 17px;font-size:13px;font-weight:700;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--accent);transition:transform .16s,box-shadow .16s,background .16s}
+  .copy-big:hover{transform:translate(-1.5px,-1.5px);box-shadow:4.5px 4.5px 0 var(--accent)}
+  .copy-big svg{width:14px;height:14px}
+  .copy-big.done{background:var(--ok);border-color:var(--ok);box-shadow:3px 3px 0 var(--ink)}
+  .prompt-box{margin-top:11px;background:#12110f;color:#f2efe8;border-radius:15px;padding:18px 18px 17px;font-family:var(--mono);font-size:12.5px;line-height:1.72;white-space:pre-wrap;word-break:break-word;-webkit-user-select:all;user-select:all;border:1px solid #000;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:100% 22px;flex:1;min-height:150px}
+  .prompt-box::selection{background:var(--acid);color:#111}
+  .m-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .m-foot small{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .m-nav{display:flex;gap:6px}
+  .m-nav button{border:1.5px solid var(--line2);background:var(--card);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:650;transition:.15s}
+  .m-nav button:hover{border-color:var(--ink);background:var(--acid)}
+
+  /* ---------- footer ---------- */
+  .footer{background:var(--ink);color:var(--paper);padding:64px 0 28px;position:relative;z-index:1;overflow:hidden}
+  .footer::after{content:"";position:absolute;right:-120px;bottom:-180px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(255,77,31,.35),transparent 66%);pointer-events:none}
+  .foot-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;position:relative;z-index:1}
+  .foot-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--acid);font-weight:700}
+  .footer h2{font-family:var(--disp);font-weight:900;font-size:clamp(36px,5vw,72px);line-height:.93;letter-spacing:-.045em;margin-top:14px}
+  .footer h2 em{font-family:var(--serif);font-weight:500;font-style:italic;color:var(--accent);letter-spacing:-.02em}
+  .foot-side p{color:#b9b4a8;font-size:14.5px;line-height:1.65;max-width:42ch}
+  .foot-side .btn{color:var(--paper);border-color:var(--paper);margin-top:18px;background:transparent}
+  .foot-side .btn:hover{background:var(--acid);color:var(--ink);border-color:var(--acid);box-shadow:3px 3px 0 var(--accent)}
+  .foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:54px;padding-top:20px;border-top:1px solid rgba(242,239,232,.18);font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:#8f8a7f;position:relative;z-index:1}
+  .foot-bottom b{color:var(--paper);font-weight:600}
+
+  /* ---------- toast + back top ---------- */
+  .toast{position:fixed;left:50%;bottom:26px;z-index:200;display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--paper);border-radius:99px;padding:12px 19px;font-size:13px;font-weight:600;box-shadow:4px 4px 0 var(--accent);transform:translate(-50%,16px);opacity:0;pointer-events:none;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s;max-width:calc(100vw - 32px)}
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  .toast i{color:var(--acid);font-style:normal}
+  .toast b{color:var(--acid);font-weight:700}
+  .totop{position:fixed;right:20px;bottom:20px;z-index:55;width:42px;height:42px;border-radius:50%;background:var(--card);border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;font-size:15px;transition:transform .2s,background .2s,opacity .2s;opacity:0;pointer-events:none}
+  .totop.show{opacity:1;pointer-events:auto}
+  .totop:hover{background:var(--acid);transform:translate(-1.5px,-1.5px)}
+
+  /* ---------- preview container ---------- */
+  .pv{position:relative;overflow:hidden;container-type:size;isolation:isolate;background:#ddd;font-family:var(--sans);line-height:1.25;text-align:left;letter-spacing:normal}
+  .pv *{box-sizing:border-box;margin:0;padding:0}
+  .stack-card .pv{position:absolute;inset:0}
+  @keyframes blink{50%{opacity:0}}
+  .prompt-box{scrollbar-width:thin}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1100px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .hero-stack{height:400px;max-width:620px;margin-inline:auto;width:100%}
+    .hero-stack{display:none}
+    .hero{padding-top:46px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .sheet-grid{grid-template-columns:1fr}
+    .sheet-left{border-right:0;border-bottom:1px solid var(--line);padding:20px}
+    .facts{grid-template-columns:1fr 1fr;gap:14px 18px}
+    .facts .fact:first-child{grid-column:1/-1}
+    .sheet-right{padding:24px 20px 22px}
+  }
+  @media (max-width:860px){
+    .nav-links{display:none}
+    .foot-grid{grid-template-columns:1fr}
+    .controls{position:static;border-top:0}
+    .hero-stack{display:none}
+    .lib-hint{display:none}
+  }
+  @media (max-width:640px){
+    :root{--nav:56px}
+    .wrap{width:min(1320px,100% - 28px)}
+    .brand small{display:none}
+    .nav-cta{padding:8px 13px;font-size:12px}
+    .brand{font-size:18px}
+    .brand-mark{width:28px;height:28px}
+    .hero{padding:34px 0 30px}
+    .hero-sub{font-size:15.5px}
+    .hero-stats{gap:24px}
+    .stat b{font-size:24px}
+    .controls-in{padding:11px 0;gap:9px}
+    .search{flex:1 1 100%;order:1}
+    .search kbd{display:none}
+    .chips{order:3;flex:1 1 100%;margin:0 -14px;padding:2px 14px}
+    .random{order:2;margin-left:auto;height:38px;font-size:12px}
+    .library{padding:18px 0 66px}
+    .grid{grid-template-columns:1fr;gap:16px}
+    .card{border-radius:18px}
+    .lib-head{margin-bottom:16px}
+    .modal{padding:0}
+    .sheet{width:100%;max-height:100vh;height:100%;border-radius:0;border:0;box-shadow:none}
+    .modal.open .sheet{transform:none}
+    .sheet-close{position:fixed;right:12px;top:12px}
+    .facts{grid-template-columns:1fr}
+    .prompt-box{font-size:12px;padding:15px;user-select:text;-webkit-user-select:text}
+    .sheet-right h2{font-size:32px}
+    .footer{padding:48px 0 24px}
+    .toast{bottom:18px;font-size:12.5px;padding:11px 16px}
+    .totop{right:14px;bottom:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+    .ticker-track{animation:none}
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1.5l2.4 8.1 8.1 2.4-8.1 2.4L12 22.5l-2.4-8.1L1.5 12l8.1-2.4z" fill="currentColor"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Godform home"><span class="brand-mark">✦</span>Godform <small>Fifty god-tier<br>design directions</small></a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#library">The 50</a>
+      <a href="#library" data-jump-cat="Editorial">Editorial</a>
+      <a href="#library" data-jump-cat="Cinematic">Cinematic</a>
+      <a href="#footer">About</a>
+    </nav>
+    <button class="nav-cta" type="button" data-random><svg width="13" height="13" aria-hidden="true"><use href="#i-spark"/></svg> Surprise me</button>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker"><i></i> Vol. 01 — The Prompt Library</span>
+        <h1>50 ways to make the web feel <span class="nowrap"><em>alive</em><span class="star-chip">✦</span></span></h1>
+        <p class="hero-sub">A gallery of god-tier web design directions. Every style is rendered <b>live</b> in your browser, explained like a recipe, and packed into a <b>copy-paste prompt</b> you can hand to any AI builder to make it your own.</p>
+        <div class="hero-cta">
+          <a class="btn btn-dark" href="#library"><svg aria-hidden="true"><use href="#i-down"/></svg> Browse the 50</a>
+          <button class="btn btn-ghost" type="button" data-random><svg aria-hidden="true"><use href="#i-spark"/></svg> Surprise me</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>50</b><span>Design directions</span></div>
+          <div class="stat"><b>12</b><span>Layout archetypes</span></div>
+          <div class="stat"><b>1-click</b><span>Prompt copy</span></div>
+          <div class="stat"><b>0</b><span>External assets</span></div>
+        </div>
+      </div>
+      <div class="hero-stack" id="heroStack" aria-hidden="true">
+        <span class="stack-note">Hover ✦ click any to open</span>
+        <div class="stack-card" data-open="sunlit-editorial"></div>
+        <div class="stack-card" data-open="neon-tokyo"></div>
+        <div class="stack-card" data-open="neo-brutal-pop"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls" id="controls">
+    <div class="wrap controls-in">
+      <label class="search">
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Search styles, moods, colors…" aria-label="Search design styles" autocomplete="off" spellcheck="false">
+        <kbd>/</kbd>
+      </label>
+      <div class="chips" id="chips" role="tablist" aria-label="Filter by category"></div>
+      <button class="random" type="button" data-random><svg width="13" height="13" aria-hidden="true"><use href="#i-spark"/></svg> Random style</button>
+    </div>
+  </div>
+
+  <section class="library" id="library" aria-labelledby="libTitle">
+    <div class="wrap">
+      <div class="lib-head">
+        <h2 class="lib-title" id="libTitle">The Collection <span id="libCount">50 of 50</span></h2>
+        <p class="lib-hint">Click a preview to see it big, read why it works, and <b>copy the prompt</b>. Every prompt is self-contained — palette, type, layout, motion and all.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="foot-kicker">There are only 50 — steal responsibly</span>
+        <h2>Now go make something <em>unreasonably</em> good.</h2>
+      </div>
+      <div class="foot-side">
+        <p>Every preview on this page is real HTML and CSS rendered live — no screenshots, no images, no libraries. Pick a direction, copy its prompt into your favourite AI builder, and swap in your own brand.</p>
+        <button class="btn" type="button" data-random><svg aria-hidden="true"><use href="#i-spark"/></svg> Roll a random direction</button>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span><b>Godform</b> — Fifty god-tier design directions</span>
+      <span>Design demo · nothing tracked · prompts are yours</span>
+      <span>Vol. 01 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mName" tabindex="-1">
+    <button class="sheet-close" type="button" id="mClose" aria-label="Close preview" data-close>×</button>
+    <div class="sheet-grid">
+      <div class="sheet-left">
+        <div class="modal-pv pv" id="mPreview"></div>
+        <div class="facts">
+          <div class="fact"><span>Palette — click to copy a hex</span><div class="pal-row" id="mPal"></div></div>
+          <div class="fact"><span>Type pairing</span><b id="mFonts"></b></div>
+          <div class="fact"><span>Category</span><b id="mCat"></b></div>
+        </div>
+      </div>
+      <div class="sheet-right">
+        <div class="m-kicker"><i></i> <span id="mKicker">Style No. 01</span></div>
+        <h2 id="mName"></h2>
+        <p class="m-tag" id="mTag"></p>
+        <p class="m-why" id="mWhy"></p>
+        <div class="m-tags" id="mTags"></div>
+        <div class="prompt-head">
+          <span>The prompt — how this is made</span>
+          <button class="copy-big" type="button" id="mCopy"><svg aria-hidden="true"><use href="#i-copy"/></svg> Copy prompt</button>
+        </div>
+        <pre class="prompt-box" id="mPrompt"></pre>
+        <div class="m-foot">
+          <small>Paste into any AI builder · edit names &amp; copy freely</small>
+          <div class="m-nav"><button type="button" id="mPrev">← Prev</button><button type="button" id="mNext">Next →</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="totop" id="totop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+'use strict';
+const FONTS = {
+  serif:"'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif",
+  sans:"'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif",
+  black:"'Segoe UI Black','Arial Black',Impact,'Segoe UI',sans-serif",
+  mono:"'Cascadia Mono','Cascadia Code',Consolas,'Courier New',monospace",
+  slab:"Rockwell,'Roboto Slab',Georgia,serif",
+  script:"'Segoe Script','Brush Script MT','Segoe UI',cursive",
+  cond:"'Arial Narrow','Bahnschrift SemiCondensed','Segoe UI',sans-serif",
+  round:"'Trebuchet MS','Segoe UI',Verdana,sans-serif"
+};
+const T = {};
+const P = s => { const p = s.pal; return { bg:p[0], panel:p[1], ink:p[2], soft:p[3], a1:p[4], a2:p[5], D:FONTS[s.fd], B:FONTS[s.fb] }; };
+const LUM = h => { const c = h.replace('#',''); const f = i => { const v = parseInt(c.substr(i,2),16)/255; return v <= .03928 ? v/12.92 : Math.pow((v+.055)/1.055,2.4); }; return .2126*f(0)+.7152*f(2)+.0722*f(4); };
+const contrast = (x,y) => { const a = LUM(x), b = LUM(y); return (Math.max(a,b)+.05)/(Math.min(a,b)+.05); };
+
+/* ============ 12 live preview archetypes (pure HTML + inline CSS, cqw-scaled) ============ */
+T.editorial = s => {
+  const {bg,panel,ink,soft,a1,a2,D,B} = P(s);
+  const w = s.name.split(' '), brand = w[0] === 'The' ? w.slice(1, 3).join(' ') : w[0];
+  const stampInk = contrast(a2, ink) >= contrast(a2, bg) ? ink : bg;
+  return `<div style="position:absolute;inset:0;background:${bg};color:${ink};font-family:${B};overflow:hidden">
+  <div style="position:absolute;inset:0;background:radial-gradient(60% 70% at 88% 0%,${a2}66,transparent 60%),radial-gradient(50% 60% at 0% 100%,${a1}26,transparent 62%)"></div>
+  <div style="position:absolute;left:5cqw;right:5cqw;top:4.4cqw;display:flex;justify-content:space-between;align-items:center;font-size:2.05cqw;letter-spacing:.13em;text-transform:uppercase;font-weight:700">
+    <span>${brand} <span style="color:${a1}">✦</span></span>
+    <span style="display:flex;gap:2.6cqw;font-weight:600;color:${soft}"><span>Stories</span><span>Studio</span><span>Index</span></span>
+    <span style="border:1px solid ${ink};border-radius:99px;padding:.5cqw 1.7cqw">Subscribe</span>
+  </div>
+  <div style="position:absolute;left:5cqw;top:15.2cqw;width:55cqw">
+    <div style="font-size:1.8cqw;letter-spacing:.14em;text-transform:uppercase;color:${a1};font-weight:700">Issue 042 — The Slow Issue</div>
+    <div style="font-family:${D};font-size:9.5cqw;line-height:.92;letter-spacing:-.035em;margin-top:1.6cqw;font-weight:700">Make it<br><em style="font-style:italic;background:linear-gradient(transparent 64%,${a2} 64%);padding:0 .4cqw">unmissable.</em></div>
+    <div style="font-size:2cqw;line-height:1.42;color:${soft};margin-top:1.9cqw;max-width:38cqw">A quiet editorial system for ideas that deserve a second look.</div>
+    <div style="display:flex;gap:1.8cqw;margin-top:2.4cqw;align-items:center">
+      <span style="background:${ink};color:${bg};border-radius:99px;padding:1.05cqw 2.5cqw;font-size:1.9cqw;font-weight:700;box-shadow:.45cqw .45cqw 0 ${a1}">Read the issue →</span>
+      <span style="font-size:1.85cqw;color:${soft};text-decoration:underline;text-underline-offset:.45cqw">Browse archive</span>
+    </div>
+  </div>
+  <div style="position:absolute;right:5cqw;top:15.4cqw;width:32cqw;height:37.2cqw;background:${a1};border-radius:1.6cqw 1.6cqw 16cqw 16cqw;overflow:hidden;box-shadow:1cqw 1cqw 0 ${ink}">
+    <div style="position:absolute;inset:0;background:linear-gradient(160deg,${a2},transparent 55%),radial-gradient(80% 60% at 50% 100%,${ink}cc,transparent 72%)"></div>
+    <div style="position:absolute;left:10%;right:10%;top:10%;height:36%;background:${panel};border-radius:50% 50% 44% 56%/62% 54% 46% 38%;opacity:.82;mix-blend-mode:screen"></div>
+    <div style="position:absolute;left:14%;bottom:14%;width:38%;height:30%;background:${ink};opacity:.35;border-radius:50% 50% 8% 8%"></div>
+  </div>
+  <div style="position:absolute;right:43cqw;top:41.8cqw;width:10.5cqw;height:10.5cqw;border-radius:50%;background:${a2};color:${stampInk};border:.45cqw solid ${ink};display:grid;place-items:center;text-align:center;font-family:${D};font-size:1.5cqw;font-weight:700;line-height:1.15;transform:rotate(-12deg);box-shadow:.5cqw .5cqw 0 ${ink}">NEW<br>ISSUE</div>
+  <div style="position:absolute;left:5cqw;bottom:4.6cqw;right:5cqw;border-top:1px solid ${ink}33;padding-top:1.5cqw;display:flex;justify-content:space-between;font-size:1.75cqw;letter-spacing:.12em;text-transform:uppercase;color:${soft}"><span>01 — Essay</span><span>02 — Interview</span><span>03 — Field Notes</span><span style="color:${ink};font-weight:700">Page 14</span></div>
+  </div>`;
+};
+
+T.brutal = s => {
+  const {bg,panel,ink,soft,a1,a2,D,B} = P(s);
+  const sigInk = contrast(a2, ink) >= contrast(a2, bg) ? ink : bg;
+  const chipInk = contrast(a1, ink) >= contrast(a1, bg) ? ink : bg;
+  return `<div style="position:absolute;inset:0;background:${bg};color:${ink};font-family:${B};overflow:hidden">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.85%,${ink}1f 49.85%,${ink}1f 50.15%,transparent 50.15%),linear-gradient(0deg,transparent 49.7%,${ink}1f 49.7%,${ink}1f 50.3%,transparent 50.3%)"></div>
+  <div style="position:absolute;left:4cqw;right:4cqw;top:4cqw;display:flex;justify-content:space-between;align-items:center;border:.5cqw solid ${ink};background:${panel};padding:1.15cqw 2cqw;font-weight:800;font-size:2.05cqw;text-transform:uppercase;letter-spacing:.05em">
+    <span style="background:${ink};color:${bg};padding:.5cqw 1.2cqw">${s.name}</span><span>EST. 2026 ✦ OPEN 24/7</span><span style="border-bottom:.4cqw solid ${a1}">Get in →</span>
+  </div>
+  <div style="position:absolute;left:4cqw;top:14.2cqw;width:64cqw">
+    <div style="font-family:${D};font-weight:900;font-size:11.2cqw;line-height:.86;letter-spacing:-.035em;text-transform:uppercase">No<br><span style="color:${a1};-webkit-text-stroke:.16cqw ${ink}">Filler.</span><br>Just<br><span style="background:${a2};padding:0 1.2cqw;box-shadow:.65cqw .65cqw 0 ${ink};display:inline-block;transform:rotate(-2deg);color:${sigInk}">signal.</span></div>
+  </div>
+  <div style="position:absolute;right:4cqw;top:15.2cqw;width:25cqw;display:flex;flex-direction:column;gap:1.15cqw">
+    <div style="background:${a1};color:${chipInk};border:.5cqw solid ${ink};box-shadow:.8cqw .8cqw 0 ${ink};padding:1.5cqw 1.8cqw;font-weight:800;font-size:1.95cqw;line-height:1.2;text-transform:uppercase;transform:rotate(2.5deg)">Less noise.<br>More nerve.</div>
+    <div style="background:${panel};border:.5cqw solid ${ink};padding:1.45cqw 1.7cqw;font-size:1.75cqw;line-height:1.35;font-weight:600">We build loud brands for quiet founders. No stock photos, no funnels.</div>
+    <div style="background:${a2};color:${sigInk};border:.5cqw solid ${ink};padding:1.15cqw 1.8cqw;font-family:${D};font-weight:900;font-size:2.65cqw;line-height:1.15;text-align:center;text-transform:uppercase;box-shadow:.65cqw .65cqw 0 ${ink}">Start here ↗</div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;background:${ink};color:${bg};display:flex;justify-content:space-between;gap:2.8cqw;white-space:nowrap;overflow:hidden;padding:1.35cqw 3.6cqw;font-family:${D};font-weight:900;font-size:2.3cqw;line-height:1.25;text-transform:uppercase;letter-spacing:.02em"><span>★ Web Design</span><span style="opacity:.72">★ Brand Systems</span><span>★ Art Direction</span><span style="opacity:.72">★ Motion</span></div>
+  </div>`;
+};
+
+T.swiss = s => {
+  const {bg,panel,ink,soft,a1,a2,D,B} = P(s);
+  return `<div style="position:absolute;inset:0;background:${bg};color:${ink};font-family:${B};overflow:hidden">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,${ink}10 1px,transparent 1px) 0 0/20cqw 100%,linear-gradient(0deg,${ink}10 1px,transparent 1px) 0 0/100% 12.5cqw"></div>
+  <div style="position:absolute;left:5cqw;right:5cqw;top:4.4cqw;display:flex;justify-content:space-between;align-items:center;font-size:1.95cqw;font-weight:650;letter-spacing:-.01em">
+    <span style="font-family:${D};font-weight:900;font-size:2.7cqw;letter-spacing:-.045em">${s.name}®</span>
+    <div style="display:flex;gap:3.4cqw;color:${soft}"><span>Work</span><span>Studio</span><span>Journal</span><span style="color:${ink};border-bottom:.22cqw solid ${a1}">Contact</span></div>
+    <span>Menu +</span>
+  </div>
+  <div style="position:absolute;left:5cqw;top:14.2cqw;width:56cqw">
+    <div style="font-family:${D};font-weight:900;font-size:9.4cqw;line-height:.9;letter-spacing:-.055em">Form follows<br>feeling<span style="color:${a1}">.</span></div>
+    <div style="display:flex;gap:3cqw;margin-top:2.6cqw;align-items:flex-start">
+      <div style="width:14cqw;height:.22cqw;background:${ink};margin-top:1.1cqw;flex:0 0 auto"></div>
+      <div style="font-size:1.95cqw;line-height:1.42;color:${soft};width:34cqw"><b style="color:${ink};font-weight:650">An independent studio</b> shaping identities and digital products through order, rhythm and restraint.</div>
+    </div>
+  </div>
+  <div style="position:absolute;right:6cqw;top:15cqw;width:24cqw;height:24cqw;border-radius:50%;background:${a1}"></div>
+  <div style="position:absolute;right:10.5cqw;top:29.5cqw;width:15.5cqw;height:15.5cqw;background:${ink}"></div>
+  <div style="position:absolute;left:5cqw;right:5cqw;bottom:4.2cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw;border-top:.22cqw solid ${ink};padding-top:1.7cqw">
+    ${[['01','Brand Identity'],['02','Web Design'],['03','Type Design'],['04','Direction']].map(x=>`<div><div style="font-family:${D};font-size:1.75cqw;font-weight:700;color:${a1}">${x[0]}</div><div style="font-size:2.1cqw;font-weight:650;margin-top:.4cqw;letter-spacing:-.02em">${x[1]}</div></div>`).join('')}
+  </div>
+  </div>`;
+};
+
+T.luxe = s => {
+  const {bg,panel,ink,soft,a1,a2,D,B} = P(s);
+  return `<div style="position:absolute;inset:0;background:${bg};color:${ink};font-family:${B};overflow:hidden">
+  <div style="position:absolute;inset:0;background:radial-gradient(70% 80% at 50% 0%,${a1}26,transparent 60%),radial-gradient(50% 55% at 50% 105%,${a2}33,transparent 70%)"></div>
+  <div style="position:absolute;left:5cqw;right:5cqw;top:4.4cqw;display:flex;justify-content:space-between;align-items:center;font-size:1.65cqw;letter-spacing:.28em;text-transform:uppercase;color:${soft};border-bottom:1px solid ${a1}66;padding-bottom:1.8cqw">
+    <span>By appointment</span><span style="font-family:${D};font-size:3.1cqw;letter-spacing:.42em;color:${ink};padding-left:.42em">${s.name.split(' ')[0].toUpperCase()}</span><span>Since 1987</span>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:17.6cqw;text-align:center;padding:0 9cqw">
+    <div style="font-family:${D};font-style:italic;font-size:3.2cqw;color:${a1};letter-spacing:.02em">The Art of Quiet Luxury</div>
+    <div style="font-family:${D};font-weight:600;font-size:8.5cqw;line-height:1.02;letter-spacing:-.025em;margin-top:1.6cqw">Objects made to<br><span style="font-style:italic;color:${a1}">outlive</span> trends.</div>
+    <div style="width:9cqw;height:1px;background:${a1};margin:2.5cqw auto 0;position:relative"><span style="position:absolute;left:50%;top:50%;width:.95cqw;height:.95cqw;background:${a1};transform:translate(-50%,-50%) rotate(45deg)"></span></div>
+  </div>
+  <div style="position:absolute;right:9cqw;top:16cqw;width:13.5cqw;height:13.5cqw;border:1px solid ${a1}99;border-radius:50%;display:grid;place-items:center;font-size:1.5cqw;letter-spacing:.24em;text-transform:uppercase;color:${a1};transform:rotate(12deg);text-align:center;line-height:1.75">Limited<br>Edition</div>
+  <div style="position:absolute;left:9cqw;top:19cqw;width:12.5cqw;height:17cqw;border:1px solid ${a1}77;border-radius:1cqw;background:linear-gradient(160deg,${a1}2e,transparent 70%);box-shadow:0 2cqw 4cqw rgba(0,0,0,.22);transform:rotate(-6deg)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:4.2cqw;display:flex;justify-content:center;gap:2.4cqw;align-items:center">
+    <span style="border:1px solid ${a1};color:${ink};border-radius:99px;padding:1.25cqw 3.4cqw;font-size:1.8cqw;letter-spacing:.24em;text-transform:uppercase">Explore the collection</span>
+    <span style="font-size:1.8cqw;letter-spacing:.2em;text-transform:uppercase;color:${soft};border-bottom:1px solid ${a1}99;padding-bottom:.4cqw">Our heritage</span>
+  </div>
+  </div>`;
+};
+
+T.terminal = s => {
+  const {bg,panel,ink,soft,a1,a2,D,B} = P(s);
+  return `<div style="position:absolute;inset:0;background:${bg};color:${ink};font-family:${B};overflow:hidden">
+  <div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 2px,${a1}0d 2px 3px),radial-gradient(70% 70% at 72% 30%,${a1}26,transparent 65%)"></div>
+  <div style="position:absolute;left:4.5cqw;right:4.5cqw;top:4.5cqw;bottom:4.5cqw;background:${panel};border:1px solid ${a1}66;border-radius:1.4cqw;box-shadow:0 0 5cqw ${a1}33, inset 0 0 3cqw ${a1}12;overflow:hidden;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;gap:1cqw;padding:1.3cqw 2cqw;border-bottom:1px solid ${a1}33;font-size:1.7cqw;color:${soft}">
+      <i style="width:1.25cqw;height:1.25cqw;border-radius:50%;background:${a1};display:inline-block"></i><i style="width:1.25cqw;height:1.25cqw;border-radius:50%;background:${a2};display:inline-block"></i><i style="width:1.25cqw;height:1.25cqw;border-radius:50%;background:${soft};display:inline-block;opacity:.5"></i>
+      <span style="margin-left:1.4cqw;letter-spacing:.04em">~/projects/${s.id} — zsh — 80×24</span><span style="margin-left:auto;color:${a1}">● online</span>
+    </div>
+    <div style="flex:1;padding:2.4cqw 3cqw;font-family:${D};font-size:2.15cqw;line-height:1.62;letter-spacing:-.01em">
+      <div><span style="color:${a1}">➜</span> <span style="color:${a2}">~</span> whoami</div>
+      <div style="color:${soft}"><span style="color:${ink}">${s.id}@studio</span> — builder of curious software</div>
+      <div style="margin-top:1.2cqw"><span style="color:${a1}">➜</span> <span style="color:${a2}">~</span> cat manifesto.txt</div>
+      <div style="font-family:${B};font-size:5.5cqw;line-height:1.04;font-weight:800;letter-spacing:-.035em;margin:1cqw 0 1.2cqw;color:${ink};text-shadow:0 0 2.4cqw ${a1}77">Ship the <span style="color:${a1}">curious</span><br>version.</div>
+      <div style="font-family:${B};font-size:1.9cqw;color:${soft};line-height:1.5">A small studio for experimental software, strange interfaces and useful trouble.</div>
+      <div style="margin-top:1.9cqw"><span style="color:${a1}">➜</span> <span style="color:${a2}">~</span> ./start --now<span style="display:inline-block;width:1.05cqw;height:2.3cqw;background:${a1};vertical-align:middle;margin-left:.8cqw;animation:blink 1.1s steps(1) infinite"></span></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;padding:1.15cqw 2cqw;border-top:1px solid ${a1}33;font-size:1.55cqw;color:${soft}"><span>UTF-8 · LF · ${s.cat}</span><span style="color:${a1}">PRESS ENTER ↵</span></div>
+  </div>
+  </div>`;
+};
+
+T.organic = s => {
+  const {bg,panel,ink,soft,a1,a2,D,B} = P(s);
+  return `<div style="position:absolute;inset:0;background:${bg};color:${ink};font-family:${B};overflow:hidden">
+  <div style="position:absolute;left:-12cqw;top:-14cqw;width:52cqw;height:52cqw;border-radius:50%;background:${a2}55"></div>
+  <div style="position:absolute;right:-10cqw;bottom:-24cqw;width:60cqw;height:60cqw;border-radius:48% 52% 42% 58%/55% 45% 55% 45%;background:${a1}44"></div>
+  <div style="position:absolute;left:5cqw;right:5cqw;top:4.4cqw;display:flex;justify-content:space-between;align-items:center">
+    <span style="display:flex;align-items:center;gap:.9cqw;font-family:${D};font-weight:700;font-size:2.8cqw;letter-spacing:-.02em"><svg width="2.8cqw" height="2.8cqw" viewBox="0 0 24 24" style="display:block"><path d="M12 22C12 12 16 4 22 2c0 10-3 18-10 20z" fill="${a1}"/><path d="M12 22C9 15 5 12 2 12c1 6 4 9 10 10z" fill="${ink}" opacity=".65"/></svg>${s.name}</span>
+    <div style="display:flex;gap:2.8cqw;font-size:1.85cqw;color:${soft};align-items:center"><span>Rituals</span><span>Harvest</span><span>Journal</span><span style="background:${ink};color:${bg};border-radius:99px;padding:.9cqw 2.2cqw;font-weight:650">Shop →</span></div>
+  </div>
+  <div style="position:absolute;left:7cqw;top:14.6cqw;width:53cqw">
+    <div style="font-style:italic;font-family:${D};font-size:2.4cqw;color:${a1}">grown slowly, made well</div>
+    <div style="font-family:${D};font-weight:600;font-size:8.8cqw;line-height:.96;letter-spacing:-.035em;margin-top:1.1cqw">Good things<br>take <span style="font-style:italic;color:${a1}">root.</span></div>
+    <div style="font-size:1.95cqw;line-height:1.42;color:${soft};margin-top:1.7cqw;max-width:38cqw">Small-batch teas, tinctures and pantry staples from farms we visit every season.</div>
+    <div style="display:flex;gap:1.8cqw;align-items:center;margin-top:2.1cqw"><span style="background:${ink};color:${bg};border-radius:99px;padding:1.05cqw 2.6cqw;font-size:1.8cqw;font-weight:650">Explore the harvest</span><span style="font-size:1.8cqw;color:${ink};border-bottom:1px solid ${a1};padding-bottom:.3cqw">Our farms</span></div>
+  </div>
+  <div style="position:absolute;right:6cqw;top:17.8cqw;width:30cqw;height:41cqw;background:${panel};border-radius:48% 48% 44% 44%/42% 42% 56% 56%;box-shadow:1.4cqw 1.6cqw 0 ${a1}66, inset 0 -4cqw 6cqw ${a2}66;overflow:hidden">
+    <div style="position:absolute;left:50%;top:54%;width:16cqw;height:22cqw;border-radius:50% 50% 46% 46%;background:linear-gradient(160deg,${a1},${ink});transform:translate(-50%,-50%) rotate(-8deg);opacity:.92"></div>
+    <div style="position:absolute;left:16%;top:18%;width:11cqw;height:6cqw;border-radius:50%;background:${a2};transform:rotate(-24deg);opacity:.9"></div>
+    <div style="position:absolute;right:14%;top:28%;width:8cqw;height:4.5cqw;border-radius:50%;background:${ink};transform:rotate(22deg);opacity:.65"></div>
+    <div style="position:absolute;left:8%;bottom:8%;width:5cqw;height:5cqw;border-radius:50%;background:${a2};border:.5cqw solid ${panel}"></div>
+  </div>
+  <div style="position:absolute;left:7cqw;bottom:4.4cqw;display:flex;gap:2.4cqw;font-size:1.65cqw;color:${soft}"><span>✦ Organic certified</span><span>✦ Carbon-neutral</span><span>✦ Seasonal drops</span></div>
+  </div>`;
+};
+
+T.bento = s => {
+  const {bg,panel,ink,soft,a1,a2,D,B} = P(s);
+  return `<div style="position:absolute;inset:0;background:${bg};color:${ink};font-family:${B};padding:4cqw;display:flex;flex-direction:column;gap:1.6cqw;overflow:hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;padding:0 .6cqw">
+    <span style="display:flex;align-items:center;gap:.9cqw;font-weight:800;font-size:2.3cqw;letter-spacing:-.03em"><i style="width:2.4cqw;height:2.4cqw;border-radius:.7cqw;background:${a1};display:inline-block;box-shadow:.4cqw .4cqw 0 ${ink}"></i>${s.name}</span>
+    <div style="display:flex;gap:.6cqw;font-size:1.7cqw;font-weight:600;align-items:center"><span style="padding:.75cqw 1.7cqw;border-radius:99px;color:${soft}">Product</span><span style="padding:.75cqw 1.7cqw;border-radius:99px;color:${soft}">Changelog</span><span style="padding:.75cqw 1.7cqw;border-radius:99px;background:${ink};color:${bg}">Get started</span></div>
+  </div>
+  <div style="flex:1;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:1.6cqw;min-height:0">
+    <div style="grid-row:1/3;background:${panel};border-radius:2.2cqw;padding:2.8cqw;position:relative;overflow:hidden;border:1px solid ${ink}14;display:flex;flex-direction:column">
+      <div style="display:inline-flex;align-self:flex-start;align-items:center;gap:.7cqw;font-family:${D};font-size:1.45cqw;font-weight:700;letter-spacing:.07em;text-transform:uppercase;background:${a2};color:${ink};padding:.55cqw 1.3cqw;border-radius:99px">✦ New · v2.0</div>
+      <div style="font-family:${D};font-weight:900;font-size:6.5cqw;line-height:.95;letter-spacing:-.045em;margin-top:2cqw">Everything in<br>one calm <span style="color:${a1}">flow.</span></div>
+      <div style="font-size:1.85cqw;line-height:1.5;color:${soft};margin-top:1.6cqw;max-width:34cqw">Plan, build and ship without ten tabs open. One workspace, beautifully fast.</div>
+      <div style="display:flex;gap:1.1cqw;margin-top:2.4cqw;position:relative;z-index:2"><span style="background:${ink};color:${bg};padding:1.2cqw 2.4cqw;border-radius:1.1cqw;font-weight:700;font-size:1.8cqw">Start free →</span><span style="background:${bg};color:${ink};padding:1.2cqw 2.2cqw;border-radius:1.1cqw;font-weight:650;font-size:1.8cqw;border:1px solid ${ink}22">Book a demo</span></div>
+      <div style="position:absolute;right:-8cqw;bottom:-10cqw;width:32cqw;height:32cqw;border-radius:50%;background:radial-gradient(circle at 35% 35%,${a2},${a1});opacity:.9"></div>
+      <div style="position:absolute;right:3.4cqw;bottom:4.4cqw;width:19cqw;height:12cqw;border-radius:1.4cqw;background:${ink};opacity:.94;transform:rotate(-6deg);box-shadow:.9cqw 1.1cqw 0 ${a1};padding:1.5cqw;display:flex;flex-direction:column;gap:.9cqw"><i style="display:block;height:.65cqw;width:55%;background:${a2};border-radius:99px"></i><i style="display:block;height:.65cqw;width:82%;background:${soft};border-radius:99px;opacity:.55"></i><i style="display:block;height:.65cqw;width:40%;background:${a1};border-radius:99px"></i><i style="display:block;height:.65cqw;width:68%;background:${soft};border-radius:99px;opacity:.55"></i></div>
+    </div>
+    <div style="background:${a1};border-radius:2.2cqw;padding:2.4cqw;position:relative;overflow:hidden">
+      <div style="font-family:${D};font-weight:800;font-size:2cqw;line-height:1.16;letter-spacing:-.02em;max-width:19cqw">Ship 2× faster, with zero chaos</div>
+      <div style="position:absolute;right:2.2cqw;bottom:1.8cqw;font-family:${D};font-weight:900;font-size:8.2cqw;letter-spacing:-.06em;line-height:.8">99.9<span style="font-size:3.2cqw">%</span></div>
+    </div>
+    <div style="background:${ink};color:${bg};border-radius:2.2cqw;padding:2.4cqw;position:relative;overflow:hidden">
+      <div style="display:flex;gap:.7cqw"><span style="border:1px solid ${bg}44;border-radius:99px;padding:.55cqw 1.3cqw;font-size:1.45cqw">Design</span><span style="border:1px solid ${bg}44;border-radius:99px;padding:.55cqw 1.3cqw;font-size:1.45cqw">Build</span><span style="border:1px solid ${a2};color:${a2};border-radius:99px;padding:.55cqw 1.3cqw;font-size:1.45cqw">Launch</span></div>
+      <div style="font-family:${D};font-weight:800;font-size:2.35cqw;line-height:1.15;letter-spacing:-.025em;margin-top:1.4cqw">Loved by teams who hate busywork.</div>
+      <div style="display:flex;margin-top:1.8cqw;align-items:center"><i style="width:2.8cqw;height:2.8cqw;border-radius:50%;background:${a1};border:.35cqw solid ${ink}"></i><i style="width:2.8cqw;height:2.8cqw;border-radius:50%;background:${a2};border:.35cqw solid ${ink};margin-left:-.8cqw"></i><i style="width:2.8cqw;height:2.8cqw;border-radius:50%;background:${soft};border:.35cqw solid ${ink};margin-left:-.8cqw"></i><span style="font-size:1.55cqw;color:${soft};margin-left:1.1cqw">★★★★★ 4.9 · 2,400 teams</span></div>
+    </div>
+  </div>
+  </div>`;
+};
+
+T.pop = s => {
+  const {bg,panel,ink,soft,a1,a2,D,B} = P(s);
+  return `<div style="position:absolute;inset:0;background:${bg};color:${ink};font-family:${B};overflow:hidden">
+  <div style="position:absolute;inset:0;background:radial-gradient(${a2}66 1.1cqw,transparent 1.35cqw) 0 0/5cqw 5cqw"></div>
+  <div style="position:absolute;left:4.4cqw;right:4.4cqw;top:4.2cqw;display:flex;justify-content:space-between;align-items:center">
+    <span style="background:${panel};border:.5cqw solid ${ink};border-radius:99px;padding:.85cqw 2.2cqw;font-weight:900;font-size:2.35cqw;letter-spacing:-.03em;box-shadow:.7cqw .7cqw 0 ${ink};transform:rotate(-2deg)">${s.name} ✦</span>
+    <div style="display:flex;gap:.9cqw;font-weight:800;font-size:1.85cqw"><span style="background:${panel};border:.4cqw solid ${ink};border-radius:99px;padding:.7cqw 1.9cqw">Shop</span><span style="background:${panel};border:.4cqw solid ${ink};border-radius:99px;padding:.7cqw 1.9cqw">About</span><span style="background:${ink};color:${bg};border:.4cqw solid ${ink};border-radius:99px;padding:.7cqw 1.9cqw">Cart (2)</span></div>
+  </div>
+  <div style="position:absolute;left:5.4cqw;top:14.8cqw;width:57cqw">
+    <div style="display:inline-block;background:${a1};color:${panel};border:.45cqw solid ${ink};border-radius:99px;padding:.5cqw 1.6cqw;font-weight:800;font-size:1.65cqw;letter-spacing:.06em;text-transform:uppercase;transform:rotate(-3deg);box-shadow:.45cqw .45cqw 0 ${ink}">New drop · summer club</div>
+    <div style="font-family:${D};font-weight:900;font-size:9cqw;line-height:.9;letter-spacing:-.045em;margin-top:1.7cqw;text-shadow:.5cqw .5cqw 0 ${panel}">Big <span style="color:${a1};-webkit-text-stroke:.28cqw ${ink}">happy</span><br>energy<span style="color:${a2}">.</span></div>
+    <div style="font-size:1.9cqw;line-height:1.42;color:${ink};margin-top:1.8cqw;max-width:37cqw;font-weight:600">Cold drinks, loud colours and zero small talk. Made for long afternoons.</div>
+    <div style="display:flex;gap:1.4cqw;align-items:center;margin-top:2.4cqw">
+      <span style="background:${ink};color:${panel};border:.45cqw solid ${ink};border-radius:99px;padding:1.05cqw 2.6cqw;font-size:1.9cqw;font-weight:800;box-shadow:.5cqw .5cqw 0 ${a1};display:inline-block;transform:rotate(-1.5deg)">Grab a pack →</span>
+      <span style="font-weight:800;font-size:1.8cqw;text-decoration:underline;text-decoration-thickness:.35cqw;text-decoration-color:${a1};text-underline-offset:.5cqw">See flavours</span>
+    </div>
+  </div>
+  <div style="position:absolute;right:5.4cqw;top:15cqw;width:31cqw;height:36cqw">
+    <div style="position:absolute;left:50%;top:50%;width:24cqw;height:24cqw;border-radius:50%;background:${a1};border:.6cqw solid ${ink};transform:translate(-50%,-50%)"></div>
+    <div style="position:absolute;left:50%;top:50%;width:14.5cqw;height:28cqw;background:${panel};border:.6cqw solid ${ink};border-radius:2.4cqw 2.4cqw 3.6cqw 3.6cqw;transform:translate(-50%,-50%) rotate(14deg);box-shadow:1cqw 1cqw 0 ${ink};overflow:hidden;display:flex;align-items:center;justify-content:center"><span style="font-family:${D};font-weight:900;font-size:4cqw;transform:rotate(-90deg);white-space:nowrap;letter-spacing:-.03em">${s.name.split(' ')[0].toUpperCase()}</span></div>
+    <div style="position:absolute;right:-2cqw;top:-3cqw;width:13cqw;height:13cqw;border-radius:50%;background:${a2};border:.55cqw solid ${ink};display:grid;place-items:center;text-align:center;font-family:${D};font-weight:900;font-size:2.2cqw;line-height:1;transform:rotate(12deg);box-shadow:.6cqw .6cqw 0 ${ink}">100%<br><span style="font-size:1.3cqw;font-weight:700;letter-spacing:.06em">FIZZ</span></div>
+    <div style="position:absolute;left:-3cqw;bottom:-1cqw;background:${panel};border:.5cqw solid ${ink};padding:.8cqw 1.6cqw;font-weight:800;font-size:1.8cqw;border-radius:1.2cqw;transform:rotate(-7deg);box-shadow:.5cqw .5cqw 0 ${ink};white-space:nowrap">★ 4.9 · 12k reviews</div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:3cqw;display:flex;justify-content:flex-end;padding-right:5.4cqw;gap:1.1cqw">
+    ${[a1,a2,ink,panel].map(c=>`<span style="width:4.1cqw;height:4.1cqw;border-radius:50%;background:${c};border:.35cqw solid ${ink};display:inline-block;box-shadow:.35cqw .35cqw 0 ${ink}"></span>`).join('')}
+  </div>
+  </div>`;
+};
+
+T.cinematic = s => {
+  const {bg,panel,ink,soft,a1,a2,D,B} = P(s);
+  return `<div style="position:absolute;inset:0;background:${bg};color:${ink};font-family:${B};overflow:hidden">
+  <div style="position:absolute;left:6cqw;right:6cqw;top:5cqw;bottom:5cqw;border-radius:1.2cqw;overflow:hidden;background:${panel}">
+    <div style="position:absolute;inset:0;background:radial-gradient(60% 80% at 72% 38%,${a1}dd,transparent 62%),radial-gradient(50% 70% at 22% 82%,${a2}cc,transparent 64%),linear-gradient(160deg,${panel},${bg})"></div>
+    <div style="position:absolute;right:13%;top:16%;width:31cqw;height:31cqw;border-radius:50%;background:radial-gradient(circle at 36% 34%,${ink},${a1} 55%,transparent 72%);opacity:.92"></div>
+    <div style="position:absolute;left:-6%;bottom:-16%;width:56cqw;height:34cqw;border-radius:50% 50% 0 0;background:${bg};transform:rotate(-8deg);opacity:.88"></div>
+    <div style="position:absolute;right:-8%;bottom:-22%;width:48cqw;height:36cqw;border-radius:50% 50% 0 0;background:${panel};transform:rotate(10deg);opacity:.9"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(0deg,${bg}ee 0%,transparent 46%),linear-gradient(180deg,${bg}99 0%,transparent 26%)"></div>
+    <div style="position:absolute;top:0;left:0;right:0;height:4.2cqw;background:${bg}"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:4.2cqw;background:${bg}"></div>
+    <div style="position:absolute;left:5cqw;right:5cqw;top:8.4cqw;display:flex;justify-content:space-between;align-items:center;font-size:1.55cqw;letter-spacing:.3em;text-transform:uppercase;color:${ink};font-weight:600"><span>An original series</span><span style="display:flex;gap:2.6cqw"><span>Films</span><span style="color:${a1}">● Now streaming</span></span></div>
+    <div style="position:absolute;left:0;right:0;bottom:9.4cqw;text-align:center;padding:0 7cqw">
+      <div style="font-family:${D};font-style:italic;font-size:2.35cqw;color:${a1};letter-spacing:.04em">${s.line || 'Some places only exist at night'}</div>
+      <div style="font-family:${D};font-weight:700;font-size:9.2cqw;line-height:.92;letter-spacing:-.03em;color:${ink};text-shadow:0 .6cqw 3cqw ${bg};margin-top:1cqw;white-space:nowrap">${s.name.toUpperCase()}<span style="color:${a1}">.</span></div>
+      <div style="display:flex;justify-content:center;gap:1.4cqw;margin-top:2.5cqw;align-items:center"><span style="display:inline-flex;align-items:center;gap:.9cqw;background:${ink};color:${bg};border-radius:99px;padding:1.2cqw 2.8cqw;font-weight:700;font-size:1.9cqw">▶ Watch the trailer</span><span style="display:inline-flex;border:1px solid ${ink}88;color:${ink};border-radius:99px;padding:1.2cqw 2.6cqw;font-weight:600;font-size:1.9cqw">See showtimes</span></div>
+    </div>
+    <div style="position:absolute;left:5cqw;right:5cqw;bottom:5.2cqw;display:flex;justify-content:space-between;font-size:1.45cqw;letter-spacing:.18em;text-transform:uppercase;color:${soft}"><span>Directed by ${s.name.split(' ')[0]} Studio</span><span>★ ★ ★ ★ ★ — “A mood, not a movie.”</span><span>In select theatres</span></div>
+  </div>
+  </div>`;
+};
+
+T.zine = s => {
+  const {bg,panel,ink,soft,a1,a2,D,B} = P(s);
+  return `<div style="position:absolute;inset:0;background:${bg};color:${ink};font-family:${B};overflow:hidden">
+  <div style="position:absolute;inset:0;background-image:radial-gradient(${ink}26 .7cqw,transparent .8cqw);background-size:2.2cqw 2.2cqw;opacity:.5"></div>
+  <div style="position:absolute;left:5cqw;top:4cqw;font-family:${D};font-weight:900;font-size:3.1cqw;letter-spacing:-.03em;text-transform:uppercase;border-bottom:.5cqw solid ${ink};padding-bottom:.4cqw">${s.name} <span style="font-family:${D};font-style:italic;font-weight:500;color:${a1};text-transform:none">zine</span></div>
+  <div style="position:absolute;left:5cqw;top:13.4cqw;width:40cqw;height:36cqw;background:${panel};transform:rotate(-2.6deg);box-shadow:.8cqw 1cqw 0 ${ink};padding:3cqw;overflow:hidden">
+    <div style="position:absolute;left:-2cqw;top:-2cqw;width:11cqw;height:3.2cqw;background:${a2};opacity:.85;transform:rotate(-8deg);border-radius:.4cqw"></div>
+    <div style="font-family:${D};font-weight:900;font-size:7.4cqw;line-height:.9;letter-spacing:-.045em;text-transform:uppercase">Cut it<br>out.<br><span style="background:${a1};color:${panel};padding:0 1cqw">Keep it.</span></div>
+    <div style="margin-top:2cqw;font-size:1.8cqw;line-height:1.45;color:${soft};max-width:29cqw">A handmade scrapbook of loud ideas, torn edges and very good taste.</div>
+  </div>
+  <div style="position:absolute;right:5cqw;top:12cqw;width:36cqw;height:22cqw;background:${a2};transform:rotate(3deg);box-shadow:.8cqw 1cqw 0 ${ink};overflow:hidden">
+    <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,${ink}22 0 .5cqw,transparent .5cqw 2.4cqw)"></div>
+    <div style="position:absolute;left:50%;top:50%;width:17cqw;height:17cqw;border-radius:50%;background:${a1};border:.55cqw solid ${ink};transform:translate(-50%,-50%);display:grid;place-items:center;text-align:center;font-family:${D};font-weight:900;font-size:2.4cqw;line-height:1;text-transform:uppercase;box-shadow:0 0 0 1.3cqw ${panel}, 0 0 0 1.9cqw ${ink}">Issue<br>№ 07</div>
+  </div>
+  <div style="position:absolute;right:6cqw;top:36.6cqw;width:34cqw;background:${panel};border:2px dashed ${ink};transform:rotate(-1.4deg);padding:1.9cqw 2.3cqw;box-shadow:.6cqw .7cqw 0 ${a1}">
+    <div style="font-family:${D};font-size:2.3cqw;font-weight:700;line-height:1.2">“Print is dead.<br>Long live <span style="font-style:italic;color:${a1}">print.</span>”</div>
+    <div style="font-size:1.45cqw;color:${soft};margin-top:1.1cqw;letter-spacing:.06em;text-transform:uppercase">— our manifesto, p. 3</div>
+  </div>
+  <div style="position:absolute;left:6cqw;bottom:5cqw;display:flex;gap:1.2cqw;align-items:center;transform:rotate(2deg)">
+    <span style="background:${ink};color:${panel};padding:1.4cqw 2.8cqw;font-family:${D};font-weight:900;font-size:2.25cqw;text-transform:uppercase;letter-spacing:-.01em;box-shadow:.5cqw .5cqw 0 ${a1}">Read issue 07 ↗</span>
+    <span style="font-family:${D};font-style:italic;font-weight:600;font-size:2.1cqw;color:${ink};border-bottom:.35cqw solid ${a1}">or cut &amp; keep</span>
+  </div>
+  <div style="position:absolute;right:11cqw;top:4cqw;width:10.5cqw;height:10.5cqw;border-radius:50%;border:.5cqw dashed ${a1};display:grid;place-items:center;text-align:center;font-family:${D};font-size:1.35cqw;font-weight:700;line-height:1.15;text-transform:uppercase;color:${a1};transform:rotate(14deg)">Hand<br>made<br>2026</div>
+  </div>`;
+};
+
+T.glass = s => {
+  const {bg,panel,ink,soft,a1,a2,D,B} = P(s);
+  return `<div style="position:absolute;inset:0;background:${bg};color:${ink};font-family:${B};overflow:hidden">
+  <div style="position:absolute;left:-18cqw;top:-22cqw;width:70cqw;height:70cqw;border-radius:50%;background:radial-gradient(circle,${a1}cc,transparent 66%);filter:blur(2cqw)"></div>
+  <div style="position:absolute;right:-16cqw;top:-10cqw;width:64cqw;height:64cqw;border-radius:50%;background:radial-gradient(circle,${a2}bb,transparent 66%);filter:blur(2cqw)"></div>
+  <div style="position:absolute;left:22cqw;bottom:-28cqw;width:72cqw;height:60cqw;border-radius:50%;background:radial-gradient(circle,${soft}88,transparent 66%);filter:blur(2.4cqw);opacity:.5"></div>
+  <div style="position:absolute;left:50%;top:5.2cqw;transform:translateX(-50%);display:flex;align-items:center;gap:3cqw;padding:1.05cqw 1.15cqw 1.05cqw 2.4cqw;background:${panel}55;border:1px solid ${ink}2e;border-radius:99px;backdrop-filter:blur(1.4cqw);-webkit-backdrop-filter:blur(1.4cqw);box-shadow:0 1cqw 3cqw ${bg}66;white-space:nowrap">
+    <span style="font-weight:800;font-size:2.15cqw;letter-spacing:-.03em">✦ ${s.name}</span>
+    <span style="display:flex;gap:2.6cqw;font-size:1.7cqw;color:${soft}"><span>Product</span><span>Features</span><span>Pricing</span><span>Company</span></span>
+    <span style="background:${ink};color:${bg};border-radius:99px;padding:.8cqw 2cqw;font-size:1.7cqw;font-weight:700">Get the app</span>
+  </div>
+  <div style="position:absolute;left:0;right:0;top:14.2cqw;text-align:center;padding:0 7cqw">
+    <div style="display:inline-flex;align-items:center;gap:.8cqw;font-size:1.5cqw;font-weight:600;padding:.5cqw 1.5cqw;border-radius:99px;background:${panel}44;border:1px solid ${ink}2e;backdrop-filter:blur(1cqw);-webkit-backdrop-filter:blur(1cqw)"><i style="width:.9cqw;height:.9cqw;border-radius:50%;background:${a1};display:inline-block"></i> The next interface is already here</div>
+    <div style="font-family:${D};font-weight:800;font-size:8.8cqw;line-height:.95;letter-spacing:-.05em;margin-top:1.5cqw;text-shadow:0 .3cqw 2.4cqw ${bg}55">Work at the speed<br>of <span style="background:linear-gradient(90deg,${a1},${a2});-webkit-background-clip:text;background-clip:text;color:transparent">thought.</span></div>
+    <div style="font-size:1.9cqw;line-height:1.45;color:${soft};margin:1.5cqw auto 0;max-width:44cqw">One calm surface for notes, tasks and people. Liquid-smooth on every device.</div>
+    <div style="display:flex;justify-content:center;gap:1.4cqw;margin-top:2.1cqw"><span style="background:${ink};color:${bg};border-radius:99px;padding:1.2cqw 3cqw;font-weight:700;font-size:1.9cqw;box-shadow:0 1cqw 3cqw ${a1}55">Start for free</span><span style="background:${panel}44;border:1px solid ${ink}33;border-radius:99px;padding:1.2cqw 2.6cqw;font-weight:600;font-size:1.9cqw;backdrop-filter:blur(1cqw);-webkit-backdrop-filter:blur(1cqw)">Watch the film ▸</span></div>
+  </div>
+  <div style="position:absolute;left:50%;bottom:-8cqw;transform:translateX(-50%) perspective(60cqw) rotateX(46deg);width:62cqw;height:20cqw;border-radius:2.4cqw;background:linear-gradient(180deg,${panel}77,${panel}22);border:1px solid ${ink}33;backdrop-filter:blur(1.4cqw);-webkit-backdrop-filter:blur(1.4cqw);box-shadow:0 2cqw 5cqw ${bg}88;padding:2cqw;display:flex;gap:1.4cqw">
+    <div style="width:30%;border-radius:1.2cqw;background:${ink}1a;padding:1.4cqw;display:flex;flex-direction:column;gap:.9cqw"><i style="display:block;height:.8cqw;width:70%;background:${ink};opacity:.6;border-radius:99px"></i><i style="display:block;height:.8cqw;width:45%;background:${ink};opacity:.35;border-radius:99px"></i><i style="display:block;height:.8cqw;width:60%;background:${ink};opacity:.35;border-radius:99px"></i></div>
+    <div style="flex:1;border-radius:1.2cqw;background:${panel}66;padding:1.4cqw;display:flex;flex-direction:column;gap:1cqw"><div style="display:flex;gap:.8cqw">${[a1,a2,ink].map(c=>`<i style="width:3cqw;height:1.1cqw;border-radius:99px;background:${c};display:inline-block;opacity:.85"></i>`).join('')}</div><div style="flex:1;border-radius:1cqw;background:linear-gradient(90deg,${a1}55,${a2}55)"></div></div>
+  </div>
+  </div>`;
+};
+
+T.poster = s => {
+  const {bg,panel,ink,soft,a1,a2,D,B} = P(s);
+  const W = s.name.split(' '), first = W[0], rest = W.slice(1).join(' ') || 'Club';
+  const fs = Math.min(17.2, 124 / Math.max(first.length, rest.length));
+  return `<div style="position:absolute;inset:0;background:${bg};color:${ink};font-family:${B};overflow:hidden">
+  <div style="position:absolute;right:-8cqw;top:-10cqw;width:46cqw;height:46cqw;border-radius:50%;background:${a1}"></div>
+  <div style="position:absolute;right:2cqw;top:6cqw;width:22cqw;height:22cqw;border-radius:50%;background:${a2};mix-blend-mode:multiply;opacity:.85"></div>
+  <div style="position:absolute;left:5cqw;top:4.4cqw;display:flex;gap:2cqw;align-items:center;font-family:${D};font-size:1.8cqw;letter-spacing:.16em;text-transform:uppercase;font-weight:700"><span style="background:${ink};color:${bg};padding:.5cqw 1.2cqw">Vol. 04</span><span>${s.name} Poster Series</span></div>
+  <div style="position:absolute;left:4.6cqw;top:12cqw;font-family:${D};font-weight:900;font-size:${fs}cqw;line-height:.8;letter-spacing:-.05em;text-transform:uppercase">${first}<br><span style="color:${a1};-webkit-text-stroke:.22cqw ${ink}">${rest}</span></div>
+  <div style="position:absolute;right:6cqw;bottom:12.4cqw;width:26cqw;height:26cqw;border-radius:50%;border:.6cqw solid ${ink};display:grid;place-items:center;text-align:center;transform:rotate(12deg);background:${panel};box-shadow:1cqw 1cqw 0 ${a1}">
+    <div><div style="font-family:${D};font-weight:900;font-size:5.4cqw;line-height:.85;letter-spacing:-.03em">ALL<br>DAY</div><div style="font-family:${D};font-size:1.65cqw;letter-spacing:.22em;text-transform:uppercase;margin-top:.8cqw">Open late ✦ 2026</div></div>
+  </div>
+  <div style="position:absolute;left:0;right:0;bottom:0;background:${ink};color:${bg};display:flex;justify-content:space-between;align-items:center;padding:1.8cqw 4cqw;font-family:${D};font-size:1.6cqw;line-height:1.2;letter-spacing:.1em;text-transform:uppercase;gap:1.4cqw;white-space:nowrap"><span>${s.line || 'Three days of sound · 2026'} →</span><span style="color:${a1}">✦</span><span>${s.hours || 'Fri — Sun · 10 til late'}</span></div>
+  </div>`;
+};
+
+
+const STYLES = [];
+STYLES.push(
+{
+  id:'sunlit-editorial', name:'Sunlit Editorial', cat:'Editorial', tag:'Warm paper, cobalt ink and morning-light optimism.', pal:['#f2ede2','#faf7f0','#15130f','#6d665c','#2440e6','#d9f25a'], fd:'serif', fb:'sans', fonts:'Iowan Old Style + Segoe UI', tpl:'editorial', tags:['light','warm','serif'],
+  why:'Warm paper plus a sharp cobalt accent makes reading feel like a Sunday magazine. The lime highlighter is the single childish detail that keeps it from feeling stuffy.',
+  prompt:'Design and build a single-page editorial website for [Brand], a thoughtful newsletter or studio, in the Sunlit Editorial style. Layout: sticky pill navbar, oversized serif headline with one italic highlighted word, a taped-up hero card and a tall arched color block as the image. Palette: paper #f2ede2, card #faf7f0, ink #15130f, muted #6d665c, cobalt #2440e6, lime #d9f25a. Type: Iowan Old Style / Palatino serif display + Segoe UI body. Signature details: subtle paper grain, sun-wash radial gradients, hard offset shadows, rounded pill buttons. Motion: soft fades on scroll, gentle marquee ribbon. Avoid dark mode, neon glows and stock-photo grids.'
+},
+{
+  id:'midnight-broadsheet', name:'Midnight Broadsheet', cat:'Editorial', tag:'After-hours newspaper: black ink, hot orange headlines.', pal:['#0f1115','#171a21','#f4f1ea','#9aa0ac','#ff5a36','#f2c14e'], fd:'serif', fb:'sans', fonts:'Iowan Old Style + Segoe UI', tpl:'editorial', tags:['dark','newspaper','serif'],
+  why:'A broadsheet layout turns dark and cinematic when you flip it to newsprint-on-black. Orange rules and amber highlights add urgency without losing the literary feel.',
+  prompt:'Design and build a single-page news and essays website in the Midnight Broadsheet style: a classic print newspaper translated to a dark screen. Layout: masthead with issue number and date, thin double rules, one oversized serif headline, multi-column story teasers and a tall feature block. Palette: black #0f1115, panel #171a21, newsprint #f4f1ea, muted #9aa0ac, hot orange #ff5a36, amber #f2c14e. Type: Palatino / Georgia serif headlines + Segoe UI body, small caps labels. Signature details: 1px hairline rules, drop caps, dateline kickers, no rounded corners. Motion: restrained fade-ups and a slow ticker. Avoid gradients, glassmorphism and playful fonts.'
+},
+{
+  id:'vogue-noir', name:'Vogue Noir', cat:'Editorial', tag:'Fashion-house contrast: white space, black serif, red punctuation.', pal:['#f5f0e8','#ffffff','#0b0b0b','#7a746b','#b3122f','#d8c7a3'], fd:'serif', fb:'sans', fonts:'Iowan Old Style + Segoe UI', tpl:'editorial', tags:['fashion','high-contrast','print'],
+  why:'Enormous thin serif type against generous white space is the oldest flex in fashion publishing — and still works. A single crimson accent does all the shouting.',
+  prompt:'Design and build a single-page luxury fashion editorial website in the Vogue Noir style. Layout: ultra-thin top bar, oversized Didot-style serif headline in two lines, one full-bleed portrait-format feature block with arched top corners, and small footnote captions. Palette: ivory #f5f0e8, white #ffffff, black #0b0b0b, warm grey #7a746b, crimson #b3122f, champagne #d8c7a3. Type: high-contrast serif display (Playfair Display or Bodoni vibe) + Segoe UI captions. Signature details: hairline borders, tiny letterspaced caps, red seal stamp, large margins, restrained imagery. Motion: slow image reveal and subtle underline hovers. Avoid bright gradients, rounded cards and drop shadows.'
+},
+{
+  id:'paris-review', name:'The Paris Review', cat:'Editorial', tag:'Literary journal warmth: cream stock, forest green, butter yellow.', pal:['#f7f2e7','#fffdf7','#1c1a17','#6d665c','#0f6b4f','#e8b04b'], fd:'serif', fb:'serif', fonts:'Palatino + Georgia', tpl:'editorial', tags:['literary','calm','classic'],
+  why:'All-serif typography on cream stock feels hand-set and unhurried. Forest green and butter yellow say “literary journal”, not “tech startup”.',
+  prompt:'Design and build a single-page literary journal website in the Paris Review style. Layout: centered wordmark masthead, classical serif headline with generous leading, an excerpt column on the left and a rounded-arch illustrated cover on the right, footnotes along the bottom. Palette: cream #f7f2e7, paper #fffdf7, ink #1c1a17, muted #6d665c, forest #0f6b4f, butter #e8b04b. Type: Georgia / Palatino everywhere, italic for emphasis, true small caps labels. Signature details: thin double-line rules, subscription card with hard shadow, peach/lime abstract cover art, no icons. Motion: gentle fade-in, page-turn style hover. Avoid sans-serif headlines, neon colors and heavy borders.'
+},
+{
+  id:'sunday-supplement', name:'Sunday Supplement', cat:'Editorial', tag:'Bright weekend magazine: orange, teal, cream and joy.', pal:['#fff8e7','#ffffff','#2b2118','#7a6a58','#ff6b35','#2bb3a3'], fd:'serif', fb:'sans', fonts:'Iowan Old Style + Trebuchet MS', tpl:'editorial', tags:['bright','lifestyle','magazine'],
+  why:'Warm cream and a two-colour pop palette make it feel like a weekend insert you actually want to read. The serif headline keeps the playfulness credible.',
+  prompt:'Design and build a single-page weekend magazine website in the Sunday Supplement style. Layout: friendly masthead, big serif headline, round sticker badge, feature cover with groovy rounded shapes, and a bottom strip listing sections. Palette: cream #fff8e7, white #ffffff, espresso #2b2118, taupe #7a6a58, tangerine #ff6b35, teal #2bb3a3. Type: Iowan Old Style serif display + Trebuchet MS body. Signature details: sticker badges rotated slightly, soft offset shadows, rounded pill buttons, playful underline strokes. Motion: bounce-in stickers, hover lift on cards. Avoid dark palettes, sharp corners and corporate blue.'
+},
+{ id:'muji-quiet', name:'Muji Quiet', cat:'Minimal', tag:'Nothing extra: linen white, clay red, perfect spacing.', pal:['#f4f2ed','#ffffff','#1f1f1d','#8a8780','#b23a2b','#d9d4c7'], fd:'sans', fb:'sans', fonts:'Segoe UI + Segoe UI', tpl:'swiss', tags:['calm','japanese','spacious'],
+  why:'Radical restraint reads as confidence. One warm red accent and huge breathing room turn “empty” into “considered”.',
+  prompt:'Design and build a single-page lifestyle goods website in the Muji Quiet style. Layout: sparse grid with a small wordmark, an oversized left-aligned headline, one flat geometric shape as the visual, and four product categories in a single row along the bottom. Palette: linen #f4f2ed, white #ffffff, charcoal #1f1f1d, stone #8a8780, clay red #b23a2b, sand #d9d4c7. Type: one neutral sans-serif (Segoe UI / Helvetica) in two weights only. Signature details: lots of negative space, hairline rules, no shadows, no gradients, tiny uppercase labels. Motion: almost none — 150ms fades only. Avoid decorative fonts, illustrations and more than one accent colour.'
+},
+{ id:'swiss-international', name:'Swiss International', cat:'Minimal', tag:'Helvetica grid, primary red, mathematical calm.', pal:['#f3f1ec','#ffffff','#111111','#666666','#e63329','#1d4ed8'], fd:'sans', fb:'sans', fonts:'Segoe UI / Helvetica + Segoe UI', tpl:'swiss', tags:['grid','helvetica','classic'],
+  why:'The grid does the designing. Red and blue geometric primitives on off-white are pure International Typographic Style — timeless and instantly credible.',
+  prompt:'Design and build a single-page design studio website in the Swiss International style. Layout: strict 12-column grid, left-aligned grotesque headline at top-left, large flat red circle and blue/black square composition on the right, four numbered services in equal columns along the bottom, visible grid lines. Palette: off-white #f3f1ec, white #ffffff, black #111111, grey #666666, signal red #e63329, cobalt #1d4ed8. Type: Helvetica / Segoe UI Bold, tight tracking on display, 12–14px body. Signature details: flush-left ragged-right text, no centring, no rounded corners, mathematical alignment. Motion: instant or 120ms fades only. Avoid illustrations, shadows and gradients.'
+},
+{ id:'nordic-fog', name:'Nordic Fog', cat:'Minimal', tag:'Cool grey light, Scandinavian calm, one quiet blue.', pal:['#eceef0','#ffffff','#1a2027','#6b7785','#4f7cff','#c9d6e3'], fd:'sans', fb:'sans', fonts:'Bahnschrift + Segoe UI', tpl:'swiss', tags:['cool','airy','scandinavian'],
+  why:'Cold grey-blues feel like morning light in Oslo. The single saturated blue keeps the palette from turning lifeless.',
+  prompt:'Design and build a single-page architecture studio website in the Nordic Fog style. Layout: airy top bar, large light-weight grotesque headline, one oversized geometric shape in cool blue, three-line intro, four project disciplines in a bottom grid. Palette: fog #eceef0, white #ffffff, slate #1a2027, mist #6b7785, fjord blue #4f7cff, pale ice #c9d6e3. Type: Bahnschrift / Helvetica Neue light-to-semibold + Segoe UI. Signature details: soft pale gradients like overcast sky, thin rules, muted photography, generous padding. Motion: slow 400ms fade and slight rise. Avoid warm colours, heavy shadows and playful shapes.'
+},
+{ id:'ink-and-ivory', name:'Ink & Ivory', cat:'Minimal', tag:'Monochrome elegance with a single brass hairline.', pal:['#faf8f3','#ffffff','#151515','#77736b','#151515','#b99a5b'], fd:'serif', fb:'sans', fonts:'Palatino + Segoe UI', tpl:'swiss', tags:['monochrome','elegant','editorial'],
+  why:'When everything is black on ivory, typography and spacing become the entire design. The brass detail adds warmth without adding colour.',
+  prompt:'Design and build a single-page portfolio website in the Ink & Ivory style. Layout: minimal wordmark top-left, quiet three-link nav, large serif-or-grotesque headline on the left, a pure black geometric mark on the right, four numbered capabilities along the bottom. Palette: ivory #faf8f3, white #ffffff, ink #151515, warm grey #77736b, brass #b99a5b. Type: Palatino serif display paired with Segoe UI, only two sizes. Signature details: 1px brass rules, generous margins, no colour blocks, no shadows. Motion: subtle underline draw and 200ms fades. Avoid colour accents, icons and busy hero layouts.'
+},
+{ id:'less-studio', name:'Less Studio', cat:'Minimal', tag:'White-out agency page: pure black, one yellow marker.', pal:['#ffffff','#f7f7f5','#0a0a0a','#8a8a8a','#0a0a0a','#ffd43b'], fd:'sans', fb:'sans', fonts:'Segoe UI Black + Segoe UI', tpl:'swiss', tags:['white','agency','bold'],
+  why:'Pure white with oversized black type is the loudest way to be quiet. A single yellow swatch acts like a highlighter across the whole page.',
+  prompt:'Design and build a single-page creative agency website in the Less Studio style. Layout: huge black grotesque headline filling the left two-thirds, one black circle and one yellow rectangle on the right, tiny nav labels in the corners, four service links across the bottom. Palette: white #ffffff, off-white #f7f7f5, black #0a0a0a, grey #8a8a8a, marker yellow #ffd43b. Type: Segoe UI Black / Arial Black display + Segoe UI body, tight -0.05em tracking. Signature details: yellow tape-like highlight rectangles, visible baseline grid, monospaced captions. Motion: text slides 12px on load, cursor-following shape optional. Avoid illustrations, gradients and rounded cards.'
+},
+{ id:'acid-carnival', name:'Acid Carnival', cat:'Maximal', tag:'Deep purple night, electric yellow, unapologetic neon.', pal:['#1a0b2e','#2a1247','#fff6e9','#c9b3e8','#ffe600','#ff3d8b'], fd:'black', fb:'round', fonts:'Segoe UI Black + Trebuchet MS', tpl:'pop', tags:['neon','loud','night'],
+  why:'High-contrast neon on deep purple triggers a party response instantly. Chunky black outlines hold the chaos together like a sticker sheet.',
+  prompt:'Design and build a single-page festival or drop website in the Acid Carnival style. Layout: chunky outlined pill nav, rotated badge, huge ultra-bold headline with one outlined word, a tilted bottle or ticket shape as hero object, floating review sticker and four colour dots along the bottom. Palette: deep purple #1a0b2e, plum #2a1247, cream #fff6e9, lilac #c9b3e8, electric yellow #ffe600, hot pink #ff3d8b. Type: Segoe UI Black / Arial Black display + Trebuchet MS body. Signature details: 3px black outlines, dot-grid background, hard offset shadows, rotated stickers. Motion: sticker wobble, button bounce on hover. Avoid pastel palettes, thin lines and corporate layouts.'
+},
+{ id:'neo-memphis-2026', name:'Neo-Memphis 2026', cat:'Maximal', tag:'Candy geometry, squiggles and eighties playfulness, modernised.', pal:['#fff4e0','#ffffff','#141414','#5c544a','#ff4f7b','#2ec4b6'], fd:'round', fb:'sans', fonts:'Trebuchet MS + Segoe UI', tpl:'pop', tags:['shapes','fun','color-block'],
+  why:'Memphis works when geometry stays crisp and the palette is limited to two pop colours. Rotated chips and dotted grids make it feel designed, not random.',
+  prompt:'Design and build a single-page playful brand or product website in the Neo-Memphis 2026 style. Layout: outlined pill nav, rotated label chip, bold rounded headline with one outlined word, a tilted product shape on a big coloured circle, rating sticker, and four colour dots along the bottom. Palette: cream #fff4e0, white #ffffff, near-black #141414, warm grey #5c544a, coral pink #ff4f7b, turquoise #2ec4b6. Type: Trebuchet MS / rounded sans display + Segoe UI body. Signature details: 2.5px black outlines, offset hard shadows, dot-grid background, playful rotations between -4 and 4 degrees. Motion: wiggle on hover, pop-in stickers on load. Avoid realism, gradients and muted colours.'
+},
+{ id:'collage-club', name:'Collage Club', cat:'Maximal', tag:'Torn paper, tape, halftone dots and a zine heartbeat.', pal:['#f3e6cf','#fffaf0','#1d1815','#6e5f50','#ff4d2e','#2545e0'], fd:'black', fb:'sans', fonts:'Segoe UI Black + Segoe UI', tpl:'zine', tags:['paper','cutout','punk'],
+  why:'Layers of rotated paper, tape strips and dashed borders feel human and collectible. The limited ink palette keeps the cut-and-paste chaos intentional.',
+  prompt:'Design and build a single-page indie magazine or zine website in the Collage Club style. Layout: paper collage with tilted cards, masking-tape strips, a halftone dot background, a circular postmark stamp, a dashed quote clipping and a bold cutout button. Palette: manila #f3e6cf, paper #fffaf0, ink #1d1815, kraft #6e5f50, vermilion #ff4d2e, cobalt #2545e0. Type: Segoe UI Black ultra-bold display + Segoe UI body + italic serif accents. Signature details: rotations of ±2–4 degrees, hard offset shadows with no blur, dashed outlines, layered textures. Motion: cards settle into place on load, lift on hover. Avoid clean grids, gradients and soft shadows.'
+},
+{ id:'chromatic-bazaar', name:'Chromatic Bazaar', cat:'Maximal', tag:'Sunflower yellow, tomato red, teal — a market in full voice.', pal:['#ffd23f','#ff5d5d','#151515','#3a1f1f','#3bceac','#3d5afe'], fd:'black', fb:'round', fonts:'Segoe UI Black + Trebuchet MS', tpl:'pop', tags:['market','color-block','joy'],
+  why:'It breaks the “three colours max” rule on purpose, then keeps peace with thick outlines and one dominant yellow field. Instant shelf-appeal.',
+  prompt:'Design and build a single-page food or marketplace brand website in the Chromatic Bazaar style. Layout: bold outlined pill nav, a rotated promo chip, stacked ultra-bold headline, tilted product silhouette on a coloured circle, floating review tag and colour dots. Palette: sunflower #ffd23f, tomato #ff5d5d, near-black #151515, cocoa #3a1f1f, mint #3bceac, ultramarine #3d5afe. Type: Segoe UI Black / Arial Black + Trebuchet MS body. Signature details: 2.5px black outlines, dot pattern backdrop, flat colour blocking, hard shadows, slight rotations. Motion: fast 180ms pops and hover lifts. Avoid gradients, thin type and minimalism.'
+},
+{ id:'maximal-editorial', name:'Maximal Editorial', cat:'Maximal', tag:'A magazine spread that refuses to whisper.', pal:['#faf3e3','#ffffff','#111111','#6b6257','#d7263d','#1b998b'], fd:'serif', fb:'sans', fonts:'Georgia / Iowan + Segoe UI', tpl:'editorial', tags:['dense','magazine','expressive'],
+  why:'Dense serif headlines, a poster-bright image block and three accents give you maximal energy while staying readable — maximalism for people who love magazines.',
+  prompt:'Design and build a single-page culture magazine website in the Maximal Editorial style. Layout: busy masthead with issue details, three-line serif headline with italic and highlighter emphasis, a saturated arched cover image, sticker badge overlapping the edge and a footline packed with section teasers. Palette: cream #faf3e3, white #ffffff, ink #111111, umber #6b6257, crimson #d7263d, teal #1b998b. Type: Georgia / Iowan Old Style display + Segoe UI body. Signature details: oversized type scale, overlapping elements, flat colour blocks, hard offset shadows, zero empty space. Motion: snappy 200ms reveals and hover wiggles. Avoid minimal whitespace, pastels and glass effects.'
+},
+{ id:'concrete-web', name:'Concrete Web', cat:'Brutalist', tag:'Raw structure: grey concrete, hard rules, safety-orange action.', pal:['#e8e4dc','#ffffff','#0a0a0a','#555555','#ff4d00','#c6ff00'], fd:'cond', fb:'mono', fonts:'Arial Narrow + Cascadia Mono', tpl:'brutal', tags:['raw','grid','industrial'],
+  why:'Exposed structure is the aesthetic: borders, grid lines and unadorned blocks. One hazard-orange and one acid green keep concrete from feeling dead.',
+  prompt:'Design and build a single-page studio or architecture website in the Concrete Web style. Layout: boxed top bar with heavy borders, giant condensed uppercase headline stacked in three lines with one outlined word and one highlighted word, a right-hand stack of bordered info cards, and a bold ticker along the bottom. Palette: concrete #e8e4dc, white #ffffff, black #0a0a0a, grey #555555, safety orange #ff4d00, acid #c6ff00. Type: Arial Narrow / Bahnschrift Condensed Black + Cascadia Mono body. Signature details: 2px solid black borders everywhere, visible grid lines, hard offset shadows, slightly rotated cards. Motion: abrupt 120ms steps, ticker scroll. Avoid soft shadows, gradients and rounded corners.'
+},
+{ id:'raw-html', name:'Raw HTML', cat:'Brutalist', tag:'Unstyled-on-purpose: Times, blue links, zero polish.', pal:['#ffffff','#f2f2f2','#000000','#444444','#0000ee','#cc0000'], fd:'mono', fb:'mono', fonts:'Courier New + Courier New', tpl:'brutal', tags:['web-core','anti-design','90s'],
+  why:'Web-core nostalgia is a real style now. System fonts, default blue links and plain boxes feel honest and anti-corporate — irony included.',
+  prompt:'Design and build a single-page personal site in the Raw HTML style: a deliberate web-1.0 anti-design. Layout: boxed header bar with underlined links, giant monospace uppercase headline, bordered info cards with plain text, and a scrolling text ticker at the bottom. Palette: white #ffffff, light grey #f2f2f2, black #000000, dark grey #444444, default link blue #0000ee, alarm red #cc0000. Type: Courier New everywhere. Signature details: 2px solid borders, default-looking buttons, underlined links, visible under-construction energy but still perfectly aligned. Motion: blinking cursor, marquee ticker. Avoid modern polish, gradients, rounded corners and custom fonts.'
+},
+{ id:'neo-brutal-pop', name:'Neo-Brutal Pop', cat:'Brutalist', tag:'Chunky borders, candy colours and 8px hard shadows.', pal:['#fff7d6','#ffffff','#111111','#5c574a','#ff6b6b','#4dabf7'], fd:'black', fb:'sans', fonts:'Segoe UI Black + Segoe UI', tpl:'brutal', tags:['chunky','shadow','playful'],
+  why:'Neo-brutalism softens raw brutalism with candy colour and thick black outlines. Hard shadows make every button feel physical and clickable.',
+  prompt:'Design and build a single-page startup or product website in the Neo-Brutal Pop style. Layout: bordered top bar with pill links, huge ultra-bold stacked headline with one outlined word and one highlighted word, three stacked yellow-bordered cards on the right, and a dark scrolling ticker at the bottom. Palette: butter #fff7d6, white #ffffff, black #111111, warm grey #5c574a, coral #ff6b6b, sky #4dabf7. Type: Segoe UI Black / Arial Black + Segoe UI semibold. Signature details: 3px black borders, 6–8px hard black offset shadows, saturated flat fills, slightly rotated cards. Motion: press-down button effect, tiny card wiggle on hover. Avoid blur, glass and thin strokes.'
+},
+{ id:'industrial-press', name:'Industrial Press', cat:'Brutalist', tag:'Black steel, warning yellow, factory-floor typography.', pal:['#141414','#1e1e1e','#f2f2f2','#9b9b9b','#ffcc00','#ff3b30'], fd:'cond', fb:'mono', fonts:'Bahnschrift Condensed + Cascadia Mono', tpl:'brutal', tags:['factory','condensed','dark'],
+  why:'Condensed type at huge scale reads like stencilled machinery. Yellow-and-black hazard accents give the page a job to do: command attention.',
+  prompt:'Design and build a single-page industrial design or fabrication studio website in the Industrial Press style. Layout: bordered header strip, massive condensed uppercase headline, a stack of yellow and dark bordered panels on the right, and a scrolling hazard ticker at the bottom. Palette: steel black #141414, graphite #1e1e1e, white #f2f2f2, mid grey #9b9b9b, hazard yellow #ffcc00, signal red #ff3b30. Type: Bahnschrift Condensed / Arial Narrow heavy + Cascadia Mono labels. Signature details: thick black borders, hazard-yellow fills, stamped rotation, halftone-free flat surfaces, ruler ticks. Motion: mechanical 120ms snaps, ticker. Avoid soft pastels, serif fonts and rounded UI.'
+},
+{ id:'terminal-brut', name:'Terminal Brut', cat:'Brutalist', tag:'Blackout brutalism lit by phosphor green.', pal:['#0b0b0b','#181818','#f5f5f5','#8a8a8a','#00ff88','#ff2d55'], fd:'mono', fb:'mono', fonts:'Cascadia Mono + Cascadia Mono', tpl:'brutal', tags:['dark','mono','loud'],
+  why:'Mono type inside hard black borders feels like a machine interface. Phosphor green and hot pink on black do maximum work with minimal ink.',
+  prompt:'Design and build a single-page experimental studio website in the Terminal Brut style. Layout: bordered monospace header strip, giant uppercase monospace headline stacked in three lines with one green outlined word and one lime-filled word, three hard-bordered dark cards on the right, and a scrolling ticker at the bottom. Palette: black #0b0b0b, charcoal #181818, off-white #f5f5f5, grey #8a8a8a, phosphor green #00ff88, hot pink #ff2d55. Type: Cascadia Mono / Consolas exclusively, heavy weights. Signature details: 2px white borders, zero border radius, hard green/pink offset shadows, blinking cursor. Motion: typewriter reveal, ticker scroll. Avoid rounded corners, gradients and humanist sans fonts.'
+},
+{ id:'maison-or', name:'Maison Or', cat:'Luxury', tag:'Black lacquer, champagne gold, old-world composure.', pal:['#0e0d0b','#171511','#f3ead8','#a39a86','#c9a35c','#6e5a34'], fd:'serif', fb:'sans', fonts:'Palatino + Segoe UI', tpl:'luxe', tags:['gold','dark','couture'],
+  why:'Champagne gold on near-black is the fastest shortcut to “expensive”. The centred serif lock-up and generous spacing make it feel like a fashion house, not a casino.',
+  prompt:'Design and build a single-page luxury maison website in the Maison Or style. Layout: thin letterspaced top bar with a centred wordmark, centred serif headline over a subtle radial gold glow, rotated circular seal on the right, a tilted glass card on the left, and a bottom row of ghost buttons. Palette: black #0e0d0b, espresso #171511, champagne text #f3ead8, taupe #a39a86, gold #c9a35c, bronze #6e5a34. Type: Palatino / Playfair-style serif display + Segoe UI caps with 0.25em tracking. Signature details: hairline gold rules, thin gold borders, soft vignette glow, italic serif accent word. Motion: slow 500ms fades, gentle shimmer on rules. Avoid bright colours, thick borders and playful shapes.'
+},
+{ id:'quiet-wealth', name:'Quiet Wealth', cat:'Luxury', tag:'Old money cream, mushroom leather, whispered serif.', pal:['#f4f0e8','#fbf9f4','#1b1916','#7d766b','#8c6f3f','#d8cfc0'], fd:'serif', fb:'sans', fonts:'Iowan Old Style + Segoe UI', tpl:'luxe', tags:['cream','understated','heritage'],
+  why:'Luxury without darkness: warm cream, mushroom neutrals and a bronze accent. It says “family firm since 1920” rather than “designer sneaker drop”.',
+  prompt:'Design and build a single-page private wealth or heritage goods website in the Quiet Wealth style. Layout: hairline top bar with centred wordmark, centred serif headline with one italic accent, thin bronze rule, rotated circular seal, tilted translucent card, and a bottom row of outlined pill buttons. Palette: cream #f4f0e8, paper #fbf9f4, ink #1b1916, mushroom #7d766b, bronze #8c6f3f, sand #d8cfc0. Type: Iowan Old Style / Georgia serif display + Segoe UI caps with wide tracking. Signature details: 1px bronze borders, soft warm radial light, no hard shadows, generous white space. Motion: slow opacity fades only. Avoid bold colours, glossy gradients and large buttons.'
+},
+{ id:'velvet-noir', name:'Velvet Noir', cat:'Luxury', tag:'Midnight plum, rose gold and a little danger.', pal:['#120a14','#1e1224','#f5e9f0','#a58fa8','#e0447c','#8b5cf6'], fd:'serif', fb:'sans', fonts:'Bodoni-style + Segoe UI', tpl:'luxe', tags:['moody','jewel','couture'],
+  why:'Jewel tones feel nocturnal and sensual. Pink-gold accents against plum give a couture after-party mood that still reads premium.',
+  prompt:'Design and build a single-page luxury nightwear or cocktail brand website in the Velvet Noir style. Layout: thin tracked top bar with centred wordmark, centred italic serif headline, rotated circular seal, tilted glassy card, and a pair of outlined pill buttons at the bottom. Palette: midnight plum #120a14, aubergine #1e1224, blush text #f5e9f0, mauve #a58fa8, rose gold #e0447c, violet #8b5cf6. Type: high-contrast serif display (Bodoni / Didot vibe) + Segoe UI tracked caps. Signature details: hairline rose-gold borders, magenta and violet radial glows, soft depth, italic accent word. Motion: glimmer sweeps on rules, slow fades. Avoid bright white backgrounds, playful shapes and chunky fonts.'
+},
+{ id:'atelier-blanc', name:'Atelier Blanc', cat:'Luxury', tag:'Gallery white, black serif, a single bronze thread.', pal:['#fbfbfa','#ffffff','#111111','#8b8b8b','#b08d57','#e9e4da'], fd:'serif', fb:'sans', fonts:'Palatino + Segoe UI', tpl:'luxe', tags:['gallery','white','minimal'],
+  why:'White-on-white with one hairline accent looks like a contemporary art gallery. Black serif type does the talking and empty space does the selling.',
+  prompt:'Design and build a single-page fine art or jewellery atelier website in the Atelier Blanc style. Layout: hairline top bar with centred wordmark, centred serif headline, a rotated circular seal, a tilted glass frame on the left, and a row of outlined pill buttons at the bottom. Palette: gallery white #fbfbfa, white #ffffff, black #111111, silver grey #8b8b8b, bronze #b08d57, plaster #e9e4da. Type: Palatino / Georgia serif + Segoe UI letter-spaced caps. Signature details: 1px bronze rules, barely-there warm gradients, no hard shadows, exact centring. Motion: 400ms fades, subtle image parallax. Avoid saturated colour, dark backgrounds and thick outlines.'
+},
+{ id:'emerald-estate', name:'Emerald Estate', cat:'Luxury', tag:'Deep forest green, antique gold, country-house calm.', pal:['#0c1f1a','#122b24','#eef4e6','#93a89b','#d4af37','#2e8b6d'], fd:'serif', fb:'sans', fonts:'Iowan Old Style + Segoe UI', tpl:'luxe', tags:['estate','green','heritage'],
+  why:'Emerald and antique gold are the palette of old libraries and members’ clubs. It reads established and trustworthy — rare among startup sites.',
+  prompt:'Design and build a single-page boutique hotel or estate website in the Emerald Estate style. Layout: hairline top bar with centred wordmark, centred serif headline with one italic word, rotated circular seal, tilted translucent card, and outlined pill buttons along the bottom. Palette: forest #0c1f1a, pine #122b24, ivory #eef4e6, sage #93a89b, antique gold #d4af37, emerald #2e8b6d. Type: Iowan Old Style / Palatino serif + Segoe UI wide-tracked caps. Signature details: 1px gold rules, emerald radial glow, thin gold seal border, generous spacing. Motion: slow cross-fades and line draw. Avoid neon accents, rounded sans-serif headlines and busy layouts.'
+},
+{ id:'seventies-sunset', name:'Seventies Sunset', cat:'Retro', tag:'Burnt orange, mustard and rounded type — golden hour forever.', pal:['#f4a259','#f7c59f','#3a1c0e','#6b3a22','#bc4b51','#2a9d8f'], fd:'round', fb:'sans', fonts:'Trebuchet MS + Segoe UI', tpl:'poster', tags:['stripes','warm','70s'],
+  why:'Stacked rounded type on a burnt-orange field is pure 1970s album art. The overlapping teal circle gives it a modern poster punch.', line:'Golden hour sessions · Live all weekend', hours:'Fri — Sun · 10 til late',
+  prompt:'Design and build a single-page music festival or coffee brand website in the Seventies Sunset style. Layout: typographic poster with a small top label, giant stacked display name, overlapping circles top-right, a circular rotated badge at bottom-right, and a dark footer strip for dates. Palette: burnt orange #f4a259, peach #f7c59f, espresso brown #3a1c0e, cinnamon #6b3a22, rust red #bc4b51, teal #2a9d8f. Type: Trebuchet MS / rounded 70s-style display + Segoe UI. Signature details: concentric circle accents, bulbous curves, warm grain, dark brown borders. Motion: slow rotating badge, gentle sway. Avoid cold greys, thin lines and tech gradients.'
+},
+{ id:'cassette-futurism', name:'Cassette Futurism', cat:'Retro', tag:'Amber terminals, teal phosphor, magnetic-tape nostalgia.', pal:['#10151c','#161d27','#e8edf2','#7d8b9d','#ff9f1c','#2ec4b6'], fd:'mono', fb:'mono', fonts:'Cascadia Mono + Cascadia Mono', tpl:'terminal', tags:['80s','hardware','crt'],
+  why:'Monospace type inside a framed CRT window instantly sets the era. Amber and teal phosphor colours on blue-black feel like 1983 hardware, minus the eye strain.',
+  prompt:'Design and build a single-page vintage-tech studio website in the Cassette Futurism style. Layout: full-screen terminal window with title bar and three status dots, command-line prompts, a fake shell session that reveals the hero headline, and a status line at the bottom. Palette: blue-black #10151c, slate #161d27, off-white #e8edf2, steel #7d8b9d, amber #ff9f1c, teal #2ec4b6. Type: Cascadia Mono / Consolas exclusively. Signature details: subtle scanlines, amber glow, blinking block cursor, 1px coloured window border. Motion: typewriter text reveal, blinking cursor, flicker on hover. Avoid rounded cards, sans-serif headlines and pastel colours.'
+},
+{ id:'y2k-chrome', name:'Y2K Chrome', cat:'Retro', tag:'Millennium blue, liquid metal type and bubble shine.', pal:['#0a0f1f','#101830','#eaf2ff','#9fb3d9','#7df9ff','#c77dff'], fd:'sans', fb:'sans', fonts:'Bahnschrift + Segoe UI', tpl:'glass', tags:['metallic','millennium','futuristic'],
+  why:'Glassy gradients and cyan-to-violet chrome text capture the optimistic 2000 tech-dream. Blurred panels keep the retro-futurism feeling fresh, not dated.',
+  prompt:'Design and build a single-page tech launch website in the Y2K Chrome style. Layout: floating glass pill nav, centred headline with a cyan-to-violet gradient word, frosted subcopy, two pill CTAs, and a tilted 3D glass app window peeking from the bottom. Palette: midnight #0a0f1f, navy #101830, ice #eaf2ff, steel blue #9fb3d9, cyan #7df9ff, violet #c77dff. Type: Bahnschrift / rounded tech sans + Segoe UI. Signature details: aurora blobs behind frosted glass, backdrop blur, specular highlights, gradient text, pill buttons with glow. Motion: floating window bob, glow pulse on CTA. Avoid warm earthy colours, flat matte surfaces and serif type.'
+},
+{ id:'mid-century-ad', name:'Mid-Century Ad', cat:'Retro', tag:'Mad Men palette: cream, tomato red, navy and slab type.', pal:['#f2e8cf','#fffdf5','#1f1b14','#6b5e4b','#e63946','#1d3557'], fd:'slab', fb:'sans', fonts:'Rockwell + Segoe UI', tpl:'poster', tags:['madmen','print','slab'],
+  why:'Slab-serif headlines, cherry red and navy on cream look like a 1962 print ad — clever, tidy and charming. It gives any product instant character.', line:'Open daily · 9 til late', hours:'Est. 1962 · Main Street',
+  prompt:'Design and build a single-page heritage brand or home goods website in the Mid-Century Ad style. Layout: typographic poster with small top label, giant stacked slab-serif name, overlapping red and navy circles top-right, a rotated circular seal bottom-right and a dark strip listing hours or offers. Palette: cream #f2e8cf, paper #fffdf5, espresso #1f1b14, walnut #6b5e4b, cherry #e63946, navy #1d3557. Type: Rockwell / slab serif display + Segoe UI body. Signature details: flat colour shapes, hairline rules, print-poster composition, minimal shadows. Motion: crisp 160ms fades, slow seal rotation. Avoid neon, glassmorphism and 3D effects.'
+},
+{ id:'vhs-arcade', name:'VHS Arcade', cat:'Retro', tag:'Synthwave night: ultraviolet sky, laser pink, CRT cyan.', pal:['#14022c','#24104a','#fdf4ff','#b9a1e0','#ff2a6d','#05d9e8'], fd:'black', fb:'mono', fonts:'Segoe UI Black + Cascadia Mono', tpl:'cinematic', tags:['synth','glow','80s'],
+  why:'Neon pink and cyan on ultraviolet is instant synthwave. Widescreen letterboxing makes the hero feel like a movie title sequence from a VHS tape.',
+  prompt:'Design and build a single-page synthwave music or game launch website in the VHS Arcade style. Layout: widescreen cinematic frame with letterbox bars, dual neon glow horizon, italic tagline, oversized title with a pink glow, two pill buttons and film-style credits along the bottom. Palette: ultraviolet #14022c, indigo #24104a, white #fdf4ff, lavender #b9a1e0, laser pink #ff2a6d, CRT cyan #05d9e8. Type: Segoe UI Black / Arial Black display + Cascadia Mono credits. Signature details: neon gradient sky, glowing horizon, letterboxing, wide-tracked caps. Motion: scanline flicker, glow pulse, slow horizon drift. Avoid daylight palettes, serif fonts and minimalism.'
+},
+{ id:'sage-and-clay', name:'Sage & Clay', cat:'Organic', tag:'Earthy sage, terracotta and slow-living warmth.', pal:['#eef0e4','#f8f7ef','#26302a','#67735f','#c96f4a','#9db38b'], fd:'serif', fb:'sans', fonts:'Iowan Old Style + Segoe UI', tpl:'organic', tags:['earthy','slow','natural'],
+  why:'Muted sage and terracotta feel like unglazed pottery. Organic blob shapes and a serif italic make the whole page breathe slowly.',
+  prompt:'Design and build a single-page slow-living or skincare brand website in the Sage & Clay style. Layout: simple nav with a leaf mark, left-aligned serif headline with an italic accent word, subcopy and two CTAs, and a large blob-masked hero vessel on the right, trust points along the bottom. Palette: sage mist #eef0e4, cream #f8f7ef, bark #26302a, moss grey #67735f, terracotta #c96f4a, pale sage #9db38b. Type: Iowan Old Style / Georgia serif + Segoe UI. Signature details: soft organic blobs, rounded asymmetric shapes, leaf SVG, pill buttons, no hard lines. Motion: slow floating blobs, gentle fade-ups. Avoid sharp corners, neon colours and rigid grids.'
+},
+{ id:'botanical-atelier', name:'Botanical Atelier', cat:'Organic', tag:'Pressed flowers, heritage green and antique gold.', pal:['#f6f1e4','#fffdf6','#1d2a1f','#5c6b5a','#2f6b3f','#d9a441'], fd:'serif', fb:'sans', fonts:'Palatino + Segoe UI', tpl:'organic', tags:['garden','heritage','botanical'],
+  why:'Deep leaf green on parchment plus a pressed-leaf mark feels like a Victorian herbarium. Antique gold adds craft and price without shouting.',
+  prompt:'Design and build a single-page botanical skincare or tea atelier website in the Botanical Atelier style. Layout: leaf-mark nav, left serif headline with italic accent, descriptive copy and two CTAs, an organic-shaped framed botanical illustration on the right, and provenance notes along the bottom. Palette: parchment #f6f1e4, milk #fffdf6, forest ink #1d2a1f, sage #5c6b5a, deep leaf #2f6b3f, antique gold #d9a441. Type: Palatino / Georgia serif + Segoe UI. Signature details: blobby frame with layered shadow, SVG leaf sprig, serif italics, heritage labels, gold rules. Motion: slow leaf sway, 400ms fades. Avoid bright primaries, thick black outlines and tech gradients.'
+},
+{ id:'mushroom-forest', name:'Mushroom Forest', cat:'Organic', tag:'Woodland nights: umber, moss, cream and warm ember.', pal:['#2a211c','#352a23','#f4e9da','#b7a390','#e07a5f','#a3b18a'], fd:'serif', fb:'sans', fonts:'Iowan Old Style + Segoe UI', tpl:'organic', tags:['woodland','dark','cozy'],
+  why:'A rare dark organic theme: umber and moss feel like a cabin at dusk, while the ember accent adds warmth. Cozy and distinctive without being cute.',
+  prompt:'Design and build a single-page foraging brand or woodland retreat website in the Mushroom Forest style. Layout: minimal nav with leaf mark, left serif headline with italic accent word, two CTAs, a large organic blob-masked illustration on the right and small trust notes along the bottom. Palette: forest night #2a211c, bark #352a23, cream #f4e9da, mushroom #b7a390, ember #e07a5f, moss #a3b18a. Type: Iowan Old Style / Georgia serif + Segoe UI. Signature details: muted moss blobs, organic asymmetric masks, soft cream text, pill buttons, leaf SVG. Motion: slow drifting blobs, gentle fades. Avoid pure black, neon colours and polished corporate layouts.'
+},
+{ id:'sun-and-salt', name:'Sun & Salt', cat:'Organic', tag:'Coastal cream, apricot and sea-glass teal.', pal:['#fff6e0','#fffdf7','#2a2118','#7c6a55','#ff8c42','#3aa6a0'], fd:'round', fb:'sans', fonts:'Trebuchet MS + Segoe UI', tpl:'organic', tags:['coastal','sunny','warm'],
+  why:'Apricot and sea-glass teal feel like sunscreen and ocean air. Rounded type and blob shapes keep it friendly rather than sporty.',
+  prompt:'Design and build a single-page coastal café or swimwear brand website in the Sun & Salt style. Layout: friendly nav with leaf mark, big rounded headline with italic accent, short copy and two CTAs, blob-masked hero shape on the right, and three short trust notes along the bottom. Palette: sand cream #fff6e0, white #fffdf7, driftwood #2a2118, dune #7c6a55, apricot #ff8c42, sea glass #3aa6a0. Type: Trebuchet MS / rounded display + Segoe UI. Signature details: soft peach and teal blobs, rounded pill buttons, drop-shaped hero mask, sunny gradients. Motion: gentle bobbing shapes, warm hover lifts. Avoid dark themes, sharp edges and formal serif type.'
+},
+{ id:'meadow-studio', name:'Meadow Studio', cat:'Organic', tag:'Fresh cut grass, wildflower yellow, morning dew.', pal:['#f3f7e8','#ffffff','#1f2a17','#617054','#7fb069','#e6a532'], fd:'serif', fb:'sans', fonts:'Iowan Old Style + Segoe UI', tpl:'organic', tags:['fresh','natural','light'],
+  why:'Light green on pale mint feels like a farmers-market morning. Wildflower yellow adds a sunny accent that keeps the greens from going flat.',
+  prompt:'Design and build a single-page organic farm or floral studio website in the Meadow Studio style. Layout: simple nav with leaf mark, serif headline with an italic accent, short intro and two CTAs, a large blob-masked bouquet illustration on the right, and provenance notes along the bottom. Palette: dew #f3f7e8, white #ffffff, loam #1f2a17, clover grey #617054, meadow green #7fb069, wildflower #e6a532. Type: Iowan Old Style / Georgia serif + Segoe UI. Signature details: layered soft blobs, organic masks, leaf mark, pill buttons in deep green, sun-yellow highlights. Motion: swaying leaves, 350ms fades. Avoid heavy shadows, dark palettes and geometric rigidity.'
+},
+{ id:'linear-lights', name:'Linear Lights', cat:'Tech', tag:'Near-black canvas, indigo glow, crisp bento cards.', pal:['#0a0b10','#12141c','#f2f4f8','#8b92a5','#6e79ff','#b06cff'], fd:'sans', fb:'sans', fonts:'Segoe UI + Segoe UI', tpl:'bento', tags:['saas','dark','gradient'],
+  why:'Bento tiles make a product feel tangible before you explain it. Indigo-to-violet glow on near-black reads as premium modern software.',
+  prompt:'Design and build a single-page SaaS landing page in the Linear Lights style. Layout: slim logo nav with pill CTA, bento grid hero: one large left tile with eyebrow badge, big headline, subcopy, two CTAs and a floating app card; two stacked right tiles, one accent-coloured with a giant 99.9% stat, one dark with testimonial avatars. Palette: near-black #0a0b10, tile #12141c, text #f2f4f8, muted #8b92a5, indigo #6e79ff, violet #b06cff. Type: Segoe UI semibold-to-black, tight -0.04em tracking. Signature details: 22px rounded tiles, subtle 1px borders, soft radial glow, mini skeleton UI cards. Motion: card rise on load, glow drift, hover lift. Avoid serif fonts, heavy outlines and loud colours.'
+},
+{ id:'terminal-green', name:'Terminal Green', cat:'Tech', tag:'CRT black, phosphor green, pure command line.', pal:['#050b07','#0a150e','#d7ffe5','#5f8f72','#33ff7a','#0affd0'], fd:'mono', fb:'mono', fonts:'Cascadia Mono + Cascadia Mono', tpl:'terminal', tags:['hacker','crt','mono'],
+  why:'Everything in monospace inside a glowing terminal frame is a promise of developer credibility. Scanlines and a blinking cursor make it feel alive.',
+  prompt:'Design and build a single-page developer tool website in the Terminal Green style. Layout: CRT window frame with title bar, command prompts, whoami output, manifesto text revealed like a shell session, and a footer status bar. Palette: CRT black #050b07, screen #0a150e, phosphor text #d7ffe5, dim green #5f8f72, bright green #33ff7a, cyan #0affd0. Type: Cascadia Mono / Consolas only. Signature details: scanline overlay, neon text-shadow glow, blinking block cursor, rounded 1px border frame. Motion: typewriter reveal, cursor blink, faint screen flicker. Avoid mixed fonts, warm colours, rounded playful shapes and photos.'
+},
+{ id:'quant-grid', name:'Quant Grid', cat:'Tech', tag:'Dark data room: GitHub grey, electric blue, terminal green.', pal:['#0d1117','#161b22','#e6edf3','#8b949e','#2f81f7','#3fb950'], fd:'sans', fb:'mono', fonts:'Segoe UI + Cascadia Mono', tpl:'bento', tags:['dashboard','data','dark'],
+  why:'The familiar code-hosting palette signals “built by engineers”. Bento tiles turn abstract data tooling into a clear, calm product story.',
+  prompt:'Design and build a single-page data platform website in the Quant Grid style. Layout: compact nav, bento grid hero with a large left tile (pill badge, bold headline, subcopy, two CTAs and a floating terminal chip), an accent-blue right tile with a giant 99.9% reliability stat, and a dark tile with review avatars. Palette: slate black #0d1117, panel #161b22, text #e6edf3, muted #8b949e, electric blue #2f81f7, terminal green #3fb950. Type: Segoe UI semibold display + Cascadia Mono labels. Signature details: 1px subtle borders, 20px rounded tiles, skeleton data cards, tiny mono labels. Motion: quick 180ms hovers, live-feel counter animation. Avoid serif fonts, bright backgrounds and heavy shadows.'
+},
+{ id:'blueprint-os', name:'Blueprint OS', cat:'Tech', tag:'Engineering blue, white grid lines, schematic precision.', pal:['#0b2a4a','#123a63','#e8f3ff','#86b3d9','#7fd1ff','#ffd166'], fd:'sans', fb:'mono', fonts:'Segoe UI + Cascadia Mono', tpl:'bento', tags:['blueprint','engineering','technical'],
+  why:'Deep blueprint blue with cyan and amber accents feels like a technical drawing come to life. It sells precision and trust before a single word is read.',
+  prompt:'Design and build a single-page engineering or infrastructure product website in the Blueprint OS style. Layout: slim nav, bento grid hero with a large left tile (mono badge, bold headline, subcopy, two CTAs and a floating spec card), a cyan right tile with a giant 99.9% uptime stat, and an amber-accented tile with review avatars. Palette: blueprint blue #0b2a4a, panel #123a63, ice #e8f3ff, steel #86b3d9, cyan #7fd1ff, amber #ffd166. Type: Segoe UI semibold display + Cascadia Mono technical labels. Signature details: fine grid lines, 20px rounded tiles, schematic chip cards, 1px steel borders. Motion: draw-in grid lines, subtle hover lift. Avoid warm earthy tones, serif type and playful sticker shapes.'
+},
+{ id:'neural-glass', name:'Neural Glass', cat:'Tech', tag:'Aurora gradients, frosted panels, soft AI light.', pal:['#0b0d1a','#141733','#f0f2ff','#9ea5c9','#8a7dff','#3ddad7'], fd:'sans', fb:'sans', fonts:'Bahnschrift + Segoe UI', tpl:'glass', tags:['aurora','AI','frosted'],
+  why:'Blurred aurora blobs behind frosted panels create depth with zero imagery. Violet and teal gradients feel like the current AI aesthetic, done tastefully.',
+  prompt:'Design and build a single-page AI product website in the Neural Glass style. Layout: floating frosted pill nav, centred headline with a violet-to-teal gradient word, short subcopy, two pill CTAs, and a tilted 3D frosted app window rising from the bottom. Palette: midnight #0b0d1a, deep indigo #141733, ice #f0f2ff, lavender grey #9ea5c9, violet #8a7dff, teal #3ddad7. Type: Bahnschrift / geometric sans display + Segoe UI. Signature details: blurred aurora blobs, backdrop-filter glass, 1px translucent borders, gradient text, glow shadows. Motion: slow blob drift, floating window tilt, shimmer on CTA. Avoid flat opaque backgrounds, serif fonts and harsh black outlines.'
+},
+{ id:'bubblegum-club', name:'Bubblegum Club', cat:'Playful', tag:'Candy pink, lilac, chunky rounded type and sparkles.', pal:['#ffe3ee','#fff5fa','#2b1420','#7a5566','#ff4f9a','#7c5cff'], fd:'round', fb:'sans', fonts:'Trebuchet MS + Segoe UI', tpl:'pop', tags:['candy','cute','bubbly'],
+  why:'Pink and lilac with rounded, black-outlined type is unapologetically cute. The glossy badge and dot pattern add structure so it feels designed, not childish.',
+  prompt:'Design and build a single-page social app or candy brand website in the Bubblegum Club style. Layout: chunky outlined pill nav, rotated badge, huge rounded headline with one outlined word, a tilted bottle or phone shape on a pink circle, review sticker and colour dots along the bottom. Palette: bubblegum #ffe3ee, milk #fff5fa, plum ink #2b1420, dusty rose #7a5566, hot pink #ff4f9a, lilac #7c5cff. Type: Trebuchet MS / rounded extra-bold display + Segoe UI. Signature details: 2.5px plum outlines, dot-grid pattern, hard pastel shadows, gentle rotations, pill buttons. Motion: bouncy hover scale, sparkle twinkle. Avoid dark themes, sharp corners and muted corporate palettes.'
+},
+{ id:'sticker-stack', name:'Sticker Stack', cat:'Playful', tag:'Scrapbook energy: tape, stamps, yellow stars and marker ink.', pal:['#fff7e6','#ffffff','#161616','#5f574c','#ffcf00','#ff5c5c'], fd:'round', fb:'sans', fonts:'Trebuchet MS + Segoe UI', tpl:'zine', tags:['stickers','scrapbook','fun'],
+  why:'Layered cards, dashed cut-lines and a postmark stamp feel like a sticker sheet you want to peel. Bright yellow and coral keep it cheerful and graphic.',
+  prompt:'Design and build a single-page stationery or creative club website in the Sticker Stack style. Layout: scrapbook collage with a tilted main paper card, tape strip, a dotted-pattern stamp card with a circular badge, a dashed quote clipping, a sticker button and a round postmark stamp. Palette: cream #fff7e6, white #ffffff, ink #161616, warm grey #5f574c, sunshine #ffcf00, coral #ff5c5c. Type: Trebuchet MS / rounded ultra-bold display + Segoe UI + italic serif accents. Signature details: dashed borders, hard offset shadows, 2–4 degree rotations, halftone dot backdrop, pill sticker buttons. Motion: cards pop in one by one, wobble on hover. Avoid minimalism, gradients and thin grey text.'
+},
+{ id:'crayon-logic', name:'Crayon Logic', cat:'Playful', tag:'Hand-drawn warmth: butter paper, coral and teal scribbles.', pal:['#fffbe8','#ffffff','#222222','#6a6558','#ff6b6b','#4ecdc4'], fd:'round', fb:'sans', fonts:'Trebuchet MS + Segoe UI', tpl:'organic', tags:['hand-drawn','kids','bright'],
+  why:'Doodle-like rounds and playful colours make a brand feel approachable within a second. The blob-masked illustration reads like a crayon drawing with polish.',
+  prompt:'Design and build a single-page kids education or creative tools website in the Crayon Logic style. Layout: simple nav with leaf-like doodle mark, big rounded headline with an italic accent word, friendly subcopy and two pill CTAs, a blob-masked illustration on the right, and three short trust notes along the bottom. Palette: butter paper #fffbe8, white #ffffff, charcoal #222222, warm grey #6a6558, crayon coral #ff6b6b, teal #4ecdc4. Type: Trebuchet MS / rounded display + Segoe UI. Signature details: wobbly blob shapes, chunky rounded buttons, soft layered shadows, playful arrows and dots. Motion: bouncy hover, blobs gently morph and float. Avoid rigid grids, monochrome palettes and serious serif type.'
+},
+{ id:'soda-pop', name:'Soda Pop', cat:'Playful', tag:'Fizzy coral, lemon and teal — a summer in a can.', pal:['#ff5d73','#ffe66d','#1b1b1b','#3d1f25','#2ec4b6','#ffffff'], fd:'round', fb:'round', fonts:'Trebuchet MS + Trebuchet MS', tpl:'pop', tags:['fizzy','summer','color-block'],
+  why:'Coral and lemon are a classic appetite palette; teal and white outlines keep it from looking like a fast-food ad. It simply feels like sunshine.',
+  prompt:'Design and build a single-page sparkling drinks brand website in the Soda Pop style. Layout: outlined pill nav, rotated promo chip, extra-bold rounded headline, a tilted soda can on a yellow circle, a round 100% FIZZ badge, a rating sticker and colour dots along the bottom. Palette: coral #ff5d73, lemon #ffe66d, near-black #1b1b1b, cola brown #3d1f25, teal #2ec4b6, white #ffffff. Type: Trebuchet MS / extra-bold rounded display + Trebuchet MS body. Signature details: 2.5px black outlines, dotted backdrop, hard offset shadows, rotated stickers, vibrant flat fills. Motion: fizzy pop-in on load, can wobble on hover. Avoid muted neutrals, thin type and glassy effects.'
+},
+{ id:'toybox', name:'Toybox', cat:'Playful', tag:'Modular pastel tiles with a toy-like sense of order.', pal:['#e8f1ff','#ffffff','#1f2544','#606890','#ff7a59','#4d7cff'], fd:'round', fb:'sans', fonts:'Trebuchet MS + Segoe UI', tpl:'bento', tags:['modular','pastel','tactile'],
+  why:'Bento grids are usually serious SaaS; in pastel blue with coral and rounded type they become a toy box — structured play instead of chaos.',
+  prompt:'Design and build a single-page kids app or creative tool website in the Toybox style. Layout: slim nav with logo and pill CTA, bento hero: big left tile with a badge, rounded headline, subcopy, two CTAs and a floating mini app card; two right tiles — one coral with a giant 99.9% stat, one deep indigo with review avatars. Palette: powder blue #e8f1ff, white #ffffff, navy ink #1f2544, slate #606890, coral #ff7a59, bright blue #4d7cff. Type: Trebuchet MS rounded display + Segoe UI. Signature details: 22px rounded tiles, pastel-to-bright contrast, soft shadows, chunky pill buttons, slightly tilted floating card. Motion: tiles bounce in with stagger, playful hover lifts. Avoid serif fonts, dark backgrounds and thin hairline borders.'
+},
+{ id:'a24-quiet', name:'A24 Quiet', cat:'Cinematic', tag:'Indie-film darkness, warm cream serif, unhurried tension.', pal:['#0d0d0f','#151518','#f4f1ea','#8f8c86','#e8c26a','#5a6e5d'], fd:'serif', fb:'sans', fonts:'Iowan Old Style + Segoe UI', tpl:'cinematic', line:'A quiet film about loud feelings', tags:['indie','film','moody'],
+  why:'Restrained contrast and a single warm gold accent feel like an A24 poster: literary, moody and confident. The letterbox frame gives every element cinematic gravity.',
+  prompt:'Design and build a single-page indie film studio website in the A24 Quiet style. Layout: widescreen letterboxed hero frame with layered foggy gradients, soft spotlight orb, italic tagline, uppercase serif title, two pill CTAs (solid and outline) and credits along the bottom. Palette: charcoal #0d0d0f, smoke #151518, cream #f4f1ea, warm grey #8f8c86, muted gold #e8c26a, moss #5a6e5d. Type: Iowan Old Style / Georgia display + Segoe UI wide-tracked caps. Signature details: cinematic letterboxing, soft grain, vignette, minimal colour, lots of negative space. Motion: slow 600ms fade-ins, drifting spotlight, subtle title tracking. Avoid bright colours, fast bounces and playful shapes.'
+},
+{ id:'neon-tokyo', name:'Neon Tokyo', cat:'Cinematic', tag:'Rain-slick night, magenta and cyan signs, cyberpunk title card.', pal:['#0a0418','#160a2e','#fdf6ff','#a892c9','#ff2e97','#00e5ff'], fd:'black', fb:'sans', fonts:'Segoe UI Black + Segoe UI', tpl:'cinematic', line:'The city never sleeps. Neither do you.', tags:['cyberpunk','night','neon'],
+  why:'Magenta and cyan against ink violet is the cyberpunk shortcut. Letterboxing and a giant heavy title make it feel like a film trailer for a game.',
+  prompt:'Design and build a single-page cyberpunk game or film website in the Neon Tokyo style. Layout: widescreen letterboxed frame, neon gradient city-glow backdrop, italic tagline in magenta, enormous heavy uppercase title, solid and outline pill CTAs, and credits strip along the bottom. Palette: ink violet #0a0418, deep purple #160a2e, white #fdf6ff, lilac grey #a892c9, neon magenta #ff2e97, electric cyan #00e5ff. Type: Segoe UI Black / Arial Black display + Segoe UI tracked caps. Signature details: gradient glow horizon, letterbox bars, chromatic feel, wide tracking, soft shadow under title. Motion: glow flicker, slow scanline, pulsing CTA. Avoid earthy tones, serif fonts and sunny daylight scenes.'
+},
+{ id:'desert-dune', name:'Desert Dune', cat:'Cinematic', tag:'Spice-brown dusk, sand and amber, epic sci-fi stillness.', pal:['#1c130d','#2a1d14','#f3e3c9','#b39b7d','#e08945','#c2a15c'], fd:'serif', fb:'sans', fonts:'Palatino + Segoe UI', tpl:'cinematic', line:'Beyond the last map, something waits', tags:['sci-fi','sand','epic'],
+  why:'Sand, amber and deep umber create the feeling of a vast horizon at dusk. Serif titles keep it mythic and literary rather than military.',
+  prompt:'Design and build a single-page epic sci-fi film or game website in the Desert Dune style. Layout: letterboxed widescreen hero with layered dune silhouettes, a dusty sun orb, italic tagline, large serif uppercase title, two pill CTAs and film credits along the bottom. Palette: deep umber #1c130d, dune brown #2a1d14, sand cream #f3e3c9, dusty tan #b39b7d, amber #e08945, pale gold #c2a15c. Type: Palatino / Georgia serif display + Segoe UI wide-tracked caps. Signature details: layered dune curves, hazy sun gradient, letterbox bars, muted vignette, warm dust glow. Motion: slow drifting haze, 700ms title fade, parallax dunes. Avoid neon colours, cheerful pastels and fast animations.'
+},
+{ id:'noir-theatre', name:'Noir Theatre', cat:'Cinematic', tag:'Black, white and a red cue — cinema for the stage.', pal:['#080808','#111111','#f5f5f5','#9a9a9a','#d90429','#f5c518'], fd:'serif', fb:'sans', fonts:'Iowan Old Style + Segoe UI', tpl:'cinematic', line:'Every alibi has a shadow', tags:['black-white','drama','stage'],
+  why:'Strip the palette to greys and a single red cue and the layout becomes pure drama. Uppercase serif titles look like a playbill for a thriller.',
+  prompt:'Design and build a single-page theatre or film-noir festival website in the Noir Theatre style. Layout: letterboxed widescreen frame, smoky spotlight gradient, italic tagline, huge uppercase serif title, two pill CTAs and a credits strip along the bottom. Palette: black #080808, soot #111111, white #f5f5f5, silver #9a9a9a, stag red #d90429, marquee yellow #f5c518. Type: Iowan Old Style / Georgia display + Segoe UI tracked caps. Signature details: high-contrast monochrome, red accent word, spotlight beam, letterbox bars, subtle film grain. Motion: spotlight sweep, sharp title fade, slow ticker. Avoid pastel colours, playful shapes and gradients other than smoke.'
+},
+{ id:'imax-odyssey', name:'IMAX Odyssey', cat:'Cinematic', tag:'Deep space navy, ice blue and sunrise orange — big-screen scale.', pal:['#030712','#0b1220','#f8fafc','#94a3b8','#38bdf8','#f97316'], fd:'cond', fb:'sans', fonts:'Bahnschrift Condensed + Segoe UI', tpl:'cinematic', line:'One step past everything we know', tags:['space','epic','scale'],
+  why:'Cold space navies with a sunrise-orange flare feel widescreen and expensive. Condensed caps stack into a title that feels like a launch sequence.',
+  prompt:'Design and build a single-page space documentary or aerospace brand website in the IMAX Odyssey style. Layout: letterboxed widescreen hero with a planet-horizon glow, ice-blue atmosphere arc, sunrise orange flare, italic kicker, giant condensed uppercase title, two pill CTAs and a credits strip along the bottom. Palette: space black #030712, deep navy #0b1220, star white #f8fafc, cool grey #94a3b8, ice cyan #38bdf8, sunrise orange #f97316. Type: Bahnschrift Condensed / Arial Narrow heavy display + Segoe UI tracked caps. Signature details: curved horizon line, atmospheric glow, letterbox bars, sparse star dots, wide lens feel. Motion: slow parallax stars, horizon glow pulse, 600ms fades. Avoid warm earth tones, serif fonts and cluttered layouts.'
+}
+);
+const $ = id => document.getElementById(id);
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const grid = $('grid'), modal = $('modal'), q = $('q'), toastEl = $('toast'), sheet = modal.querySelector('.sheet');
+const CATS = ['All'].concat(Array.from(new Set(STYLES.map(s => s.cat))));
+const state = { cat:'All', q:'', current:null };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const idxOf = id => STYLES.findIndex(s => s.id === id);
+const pad2 = n => String(n).padStart(2, '0');
+const previewOf = s => T[s.tpl](s);
+let lastFocus = null, toastTimer = 0;
+
+function toast(msg) {
+  toastEl.innerHTML = '<i>✦</i><span>' + msg + '</span>';
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2800);
+}
+
+/* ---------- ticker ---------- */
+const tickItems = ['50 god-tier directions', 'Live previews — no screenshots', 'Copy-paste prompts', 'Zero images, zero libraries', 'Editorial to cyberpunk', 'Make it yours'];
+$('tickerTrack').innerHTML = [0, 1].map(() => tickItems.map(t => '<span>' + t + ' <i>✦</i></span>').join('')).join('');
+
+/* ---------- hero stack ---------- */
+document.querySelectorAll('.stack-card').forEach(card => {
+  const s = STYLES.find(x => x.id === card.dataset.open);
+  if (s) {
+    card.innerHTML = '<div class="pv">' + previewOf(s) + '</div>';
+    card.title = s.name + ' — click to open';
+    card.addEventListener('click', () => openModal(s.id));
+  }
+});
+
+/* ---------- chips ---------- */
+function syncChips() {
+  $('chips').innerHTML = CATS.map(c => {
+    const n = c === 'All' ? STYLES.length : STYLES.filter(s => s.cat === c).length;
+    const on = c === state.cat;
+    return '<button class="chip' + (on ? ' on' : '') + '" type="button" role="tab" aria-selected="' + on + '" data-cat="' + esc(c) + '">' + esc(c) + '<sup>' + n + '</sup></button>';
+  }).join('');
+}
+$('chips').addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  state.cat = chip.dataset.cat;
+  syncChips();
+  renderGrid();
+});
+
+/* ---------- filter + grid ---------- */
+function matches(s) {
+  if (state.cat !== 'All' && s.cat !== state.cat) return false;
+  const v = state.q.trim().toLowerCase();
+  if (!v) return true;
+  const hay = [s.name, s.cat, s.tag, s.tags.join(' '), s.fonts, s.pal.join(' '), s.tpl, s.fd, s.fb, s.why].join(' ').toLowerCase();
+  return v.split(/\s+/).every(t => hay.indexOf(t) !== -1);
+}
+function cardHTML(s, i) {
+  return '<article class="card" style="--i:' + Math.min(i, 14) + '" data-card="' + s.id + '">' +
+    '<button class="card-pv" type="button" data-open="' + s.id + '" aria-label="Open ' + esc(s.name) + ' preview"><div class="pv">' + previewOf(s) + '</div></button>' +
+    '<div class="card-body">' +
+      '<div class="card-meta"><b>No. ' + pad2(idxOf(s.id) + 1) + '</b><span class="card-tagc"><i></i>' + esc(s.cat) + '</span></div>' +
+      '<h3>' + esc(s.name) + '</h3>' +
+      '<p class="card-tag">' + esc(s.tag) + '</p>' +
+      '<div class="card-tags">' + s.tags.map(t => '<span>' + esc(t) + '</span>').join('') + '</div>' +
+      '<div class="card-foot">' +
+        '<div class="swatches" title="Signature palette">' + s.pal.slice(0, 5).map(c => '<i style="background:' + c + '"></i>').join('') + '</div>' +
+        '<div class="card-btns">' +
+          '<button class="mini copy" type="button" data-copy="' + s.id + '"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>Copy prompt</span></button>' +
+          '<button class="mini" type="button" data-open="' + s.id + '">Open</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+  '</article>';
+}
+function renderGrid() {
+  const list = STYLES.filter(matches);
+  $('libCount').textContent = list.length + ' of ' + STYLES.length;
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty"><b>Nothing in this corner of the museum.</b><p>Try a broader search — a mood, a colour, a font or a category.</p><button class="btn btn-dark" type="button" data-reset>Reset filters</button></div>';
+    return;
+  }
+  grid.innerHTML = list.map(cardHTML).join('');
+}
+
+/* ---------- clipboard ---------- */
+function legacyCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:0;left:-9999px;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  return ok;
+}
+function copyText(text, okFn) {
+  const done = ok => {
+    if (ok) { if (okFn) okFn(); }
+    else toast('Clipboard blocked — select the prompt text and press Ctrl+C.');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => done(true), () => done(legacyCopy(text)));
+  } else done(legacyCopy(text));
+}
+function copyPrompt(id, btn) {
+  const s = STYLES.find(x => x.id === id);
+  if (!s) return;
+  copyText(s.prompt, () => {
+    if (btn) {
+      const lbl = btn.querySelector('span'), use = btn.querySelector('use');
+      btn.classList.add('done');
+      if (lbl) lbl.textContent = 'Copied!';
+      if (use) use.setAttribute('href', '#i-check');
+      setTimeout(() => {
+        btn.classList.remove('done');
+        if (lbl) lbl.textContent = 'Copy prompt';
+        if (use) use.setAttribute('href', '#i-copy');
+      }, 1700);
+    }
+    toast('<b>' + esc(s.name) + '</b> prompt copied — paste it into your favourite AI builder.');
+  });
+}
+
+/* ---------- modal ---------- */
+function resetMCopy() {
+  const b = $('mCopy');
+  b.classList.remove('done');
+  b.innerHTML = '<svg aria-hidden="true"><use href="#i-copy"/></svg> Copy prompt';
+}
+function openModal(id) {
+  const s = STYLES.find(x => x.id === id);
+  if (!s) return;
+  if (!modal.classList.contains('open')) lastFocus = document.activeElement;
+  state.current = id;
+  const n = idxOf(id) + 1;
+  $('mPreview').innerHTML = previewOf(s);
+  $('mName').textContent = s.name;
+  $('mKicker').textContent = 'Style No. ' + pad2(n) + ' — ' + s.cat;
+  $('mTag').textContent = s.tag;
+  $('mWhy').innerHTML = '<b>Why it works — </b>' + esc(s.why);
+  $('mTags').innerHTML = s.tags.map(t => '<span>' + esc(t) + '</span>').join('');
+  $('mFonts').textContent = s.fonts;
+  $('mCat').textContent = s.cat + ' · ' + s.tpl + ' archetype';
+  $('mPrompt').textContent = s.prompt;
+  $('mPal').innerHTML = s.pal.map(c => '<button class="pal" type="button" data-hex="' + c + '" title="Copy ' + c + '"><i style="background:' + c + '"></i>' + c.toUpperCase() + '</button>').join('');
+  resetMCopy();
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+  sheet.scrollTop = 0;
+  setTimeout(() => $('mClose').focus({ preventScroll:true }), 40);
+}
+function closeModal() {
+  if (!modal.classList.contains('open')) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  if (lastFocus && document.contains(lastFocus) && lastFocus.focus) { try { lastFocus.focus({ preventScroll:true }); } catch (e) {} }
+}
+function stepModal(dir) {
+  const n = STYLES.length;
+  const i = state.current ? idxOf(state.current) : 0;
+  if (i < 0) return;
+  openModal(STYLES[(i + dir + n) % n].id);
+}
+
+/* ---------- events ---------- */
+grid.addEventListener('click', e => {
+  const open = e.target.closest('[data-open]');
+  if (open) { openModal(open.dataset.open); return; }
+  const cp = e.target.closest('[data-copy]');
+  if (cp) { copyPrompt(cp.dataset.copy, cp); return; }
+  if (e.target.closest('[data-reset]')) {
+    state.cat = 'All'; state.q = ''; q.value = '';
+    syncChips(); renderGrid();
+  }
+});
+modal.addEventListener('click', e => {
+  if (e.target.closest('[data-close]')) { closeModal(); return; }
+  if (e.target.closest('#mPrev')) { stepModal(-1); return; }
+  if (e.target.closest('#mNext')) { stepModal(1); return; }
+  const pal = e.target.closest('.pal');
+  if (pal) {
+    const hex = pal.dataset.hex;
+    copyText(hex, () => toast('<b>' + hex.toUpperCase() + '</b> copied to clipboard.'));
+    return;
+  }
+  if (e.target.closest('#mCopy')) {
+    const s = STYLES.find(x => x.id === state.current);
+    if (!s) return;
+    const b = $('mCopy');
+    copyText(s.prompt, () => {
+      b.classList.add('done');
+      b.innerHTML = '<svg aria-hidden="true"><use href="#i-check"/></svg> Copied!';
+      toast('<b>' + esc(s.name) + '</b> prompt copied — go build something great.');
+      setTimeout(resetMCopy, 1900);
+    });
+  }
+});
+
+let searchTimer = 0;
+q.addEventListener('input', () => {
+  state.q = q.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(renderGrid, 110);
+});
+
+document.querySelectorAll('[data-random]').forEach(b => b.addEventListener('click', () => {
+  const i = Math.floor(Math.random() * STYLES.length);
+  openModal(STYLES[i].id);
+}));
+document.querySelectorAll('[data-jump-cat]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  state.cat = a.dataset.jumpCat;
+  syncChips(); renderGrid();
+  $('library').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  history.replaceState(null, '', '#library');
+}));
+
+document.addEventListener('keydown', e => {
+  const t = e.target, tag = (t && t.tagName || '').toLowerCase();
+  const typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable);
+  if (e.key === 'Escape') {
+    if (modal.classList.contains('open')) { e.preventDefault(); closeModal(); return; }
+    if (t === q && q.value) { q.value = ''; state.q = ''; renderGrid(); return; }
+  }
+  if (modal.classList.contains('open')) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); stepModal(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); stepModal(-1); }
+    return;
+  }
+  if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === '/') { e.preventDefault(); q.focus(); q.select(); }
+});
+
+/* ---------- back to top ---------- */
+const totop = $('totop');
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => { totop.classList.toggle('show', window.scrollY > 800); ticking = false; });
+}, { passive:true });
+totop.addEventListener('click', () => window.scrollTo({ top:0, behavior: reduced ? 'auto' : 'smooth' }));
+
+/* ---------- boot ---------- */
+syncChips();
+renderGrid();
+</script>
+</body>
+</html>
