@@ -18,7 +18,7 @@ No build step, no dependencies, no images, no fonts to download, no tracking. Ev
   - a 6-colour palette (click a hex chip to copy it),
   - the type pairing and category,
   - a self-contained **prompt** covering layout, palette, typography, signature details, motion and what to avoid.
-- **Browsing tools:** instant search, category chips with counts, *Surprise me* (random style), Prev/Next arrows, Back-to-top.
+- **Browsing tools:** instant search, category chips with counts (they wrap so every category stays visible on tablet and desktop, and become a swipeable, fade-edged strip on phones), *Surprise me* (random style), Prev/Next arrows, Back-to-top.
 
 ### Keyboard shortcuts
 
@@ -27,6 +27,7 @@ No build step, no dependencies, no images, no fonts to download, no tracking. Ev
 | `/` | Focus the search box |
 | `Esc` | Close the sheet, or clear the search |
 | `←` / `→` | Previous / next style while the sheet is open |
+| `Tab` | Cycle through the sheet's controls while it is open |
 
 ---
 
@@ -43,7 +44,7 @@ The prompts are written to be self-contained, so the result should feel like the
 
 ## How it's built
 
-`index.html` is a single self-contained page (about 140 KB):
+`index.html` is a single self-contained page (about 145 KB):
 
 - **CSS** — hand-written, including container-query units (`cqw`) so each preview scales fluidly from a 300 px card to a 900 px sheet. No framework, no reset library.
 - **SVG sprite** — five inline icons (search, copy, check, spark, arrow). Nothing is fetched.
@@ -81,6 +82,7 @@ The prompts are written to be self-contained, so the result should feel like the
 - **Privacy:** no analytics, no cookies, no network requests at runtime. Nothing is tracked; prompts are yours to use freely.
 - **Browser support:** current Chrome, Edge, Brave, Firefox and Safari (uses container query units and `aspect-ratio`).
 - **Responsive:** three columns on desktop, two on tablet, one on mobile, down to 320 px.
+- **Accessibility:** AA-checked text contrast, visible keyboard focus rings, a focus-trapped sheet with the page behind it made inert, and a live region on the result count.
 
 ---
 
