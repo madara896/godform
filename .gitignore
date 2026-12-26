@@ -1,0 +1,16 @@
+# Dependencies (Godform has none — kept so local tooling is never committed)
+node_modules/
+
+# Logs & local env
+*.log
+.env
+.env.*
+!.env.example
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

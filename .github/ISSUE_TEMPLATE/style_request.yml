@@ -1,0 +1,76 @@
+name: Style request
+description: Suggest a new web design direction for Godform.
+title: "[Style]: "
+labels: ["style request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Got a look in your head that Godform is missing? Describe it below. You do not need to write the full record or prompt — a clear picture is enough to start. If you want to build it yourself, read "Add a style in 5 minutes" in CONTRIBUTING.md and link your PR instead.
+  - type: input
+    id: name
+    attributes:
+      label: Working name
+      placeholder: "e.g. Paper & Ink, Desert Modern, Cassette Futurism"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Closest category
+      options:
+        - Editorial
+        - Minimal
+        - Maximal
+        - Brutalist
+        - Luxury
+        - Retro
+        - Organic
+        - Tech
+        - Playful
+        - Cinematic
+        - Something new (describe below)
+    validations:
+      required: true
+  - type: textarea
+    id: mood
+    attributes:
+      label: The mood in one or two sentences
+      placeholder: "What should someone feel in the first three seconds?"
+    validations:
+      required: true
+  - type: textarea
+    id: visual
+    attributes:
+      label: Visual recipe
+      description: Colours (hex if you have them), type pairing, layout ideas, one or two signature details.
+      placeholder: |
+        Palette: ...
+        Type: ...
+        Layout: ...
+        Signature details: ...
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References for the feel (optional)
+      description: Real-world sites, eras, art movements, films, magazines or objects. Plenty of existing things share a mood — describe what you want to borrow, not copy.
+    validations:
+      required: false
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What kind of project would you use it for?
+      placeholder: "e.g. a ceramics studio, a developer portfolio, a film festival"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked the existing 50 styles and this is meaningfully different from all of them.
+          required: true
+        - label: I understand all preview brands and copy in Godform are fictional demo content.
+          required: true

@@ -1,0 +1,32 @@
+{
+  "name": "godform",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Godform — 50 god-tier web design directions with live previews and copy-paste AI prompts in one self-contained HTML file.",
+  "license": "MIT",
+  "homepage": "https://madara896.github.io/godform/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/madara896/godform.git"
+  },
+  "bugs": {
+    "url": "https://github.com/madara896/godform/issues"
+  },
+  "keywords": [
+    "web-design",
+    "design-system",
+    "ai-prompts",
+    "html-css",
+    "gallery",
+    "inspiration",
+    "zero-dependencies"
+  ],
+  "author": "Godform contributors",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-styles.mjs",
+    "test": "node scripts/validate-styles.mjs"
+  }
+}

@@ -1,0 +1,6 @@
+# Godform — https://madara896.github.io/godform/
+# The gallery is a single public page. Let crawlers index everything.
+User-agent: *
+Allow: /
+
+Sitemap: https://madara896.github.io/godform/sitemap.xml

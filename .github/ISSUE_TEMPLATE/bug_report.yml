@@ -1,0 +1,86 @@
+name: Bug report
+description: Something looks wrong, breaks, or behaves differently than expected.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Screenshots or a short screen recording are worth a thousand words.
+
+        Please **do not** use this form for security vulnerabilities — report those privately via the Security tab (see SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+      placeholder: "When I press ... the ... happens. I expected ..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the URL or deep link if relevant (for example #/style/vogue-noir).
+      placeholder: |
+        1. Open https://madara896.github.io/godform/
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Brave
+        - Chrome / Chromium
+        - Edge
+        - Firefox
+        - Safari (macOS / iOS)
+        - Other (mention below)
+    validations:
+      required: true
+  - type: input
+    id: viewport
+    attributes:
+      label: Viewport width or device
+      placeholder: "e.g. 390 px iPhone 13, 800 px tablet, 1440 px laptop"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      multiple: true
+      options:
+        - Gallery cards / previews
+        - Search or category filters
+        - Shortlist / Markdown export
+        - Style sheet (modal)
+        - Deep links / browser back button
+        - Keyboard shortcuts / shortcuts panel
+        - Mobile or tablet layout
+        - Accessibility (keyboard, screen reader, contrast, motion)
+        - Copy / prompt content
+        - README, docs or CI
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, recordings or console output
+      description: Drag images or videos here, or paste any console errors.
+      render: shell
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this has not been reported yet.
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md).
+          required: true

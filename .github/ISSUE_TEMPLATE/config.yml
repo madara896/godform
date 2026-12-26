@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live gallery
+    url: https://madara896.github.io/godform/
+    about: Try the live site before opening an issue — it always runs the latest main branch.
+  - name: Report a security vulnerability
+    url: https://github.com/madara896/godform/security/advisories/new
+    about: Please report security issues privately, never in a public issue. See SECURITY.md.
+  - name: Contributing guide
+    url: https://github.com/madara896/godform/blob/main/CONTRIBUTING.md
+    about: Setup, how to add a style in 5 minutes, templates and the PR checklist.
